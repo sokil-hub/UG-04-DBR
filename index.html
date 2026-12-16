@@ -258,7 +258,7 @@
     .emblem-wrap {
       width: 88px;
       height: 88px;
-      margin: 0 auto 18px;
+      margin: 0 auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -275,6 +275,15 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .login-motto {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
       margin-bottom: 6px;
     }
 
@@ -407,7 +416,7 @@
     }
 
     .topbar-inner {
-      max-width: 1260px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -437,16 +446,17 @@
     .desktop-nav {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      flex-wrap: wrap;
     }
 
     .nav-tab {
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-muted);
-      padding: 8px 11px;
+      padding: 7px 10px;
       border-radius: 6px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.18s var(--ease-tactical);
@@ -479,12 +489,13 @@
       text-transform: uppercase;
     }
 
+    .role-4 { background: rgba(224, 79, 79, 0.2); color: #ff9c9c; border: 1px solid rgba(224, 79, 79, 0.5); }
     .role-3 { background: rgba(212, 168, 83, 0.18); color: var(--gold); border: 1px solid var(--border-strong); }
     .role-2 { background: rgba(56, 183, 120, 0.15); color: var(--green-ok); border: 1px solid rgba(56, 183, 120, 0.35); }
     .role-1 { background: rgba(139, 150, 166, 0.15); color: var(--text-muted); border: 1px solid rgba(139, 150, 166, 0.3); }
 
     .main-container {
-      max-width: 1260px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 24px 18px;
     }
@@ -546,6 +557,18 @@
     }
 
     .card-tactical:hover { border-color: var(--border-subtle); }
+
+    .bounty-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(212, 168, 83, 0.14);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 5px;
+      display: inline-block;
+    }
 
     .stat-label {
       font-family: var(--font-mono);
@@ -660,11 +683,59 @@
       margin-bottom: 14px;
     }
 
+    /* Стилі анкети / рапорту на переведення у стилі ДСК / СБУ */
+    .transfer-section-box {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(9, 13, 19, 0.72);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .transfer-sec-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(212, 168, 83, 0.2);
+    }
+
+    .transfer-check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .transfer-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .transfer-check-item input {
+      accent-color: var(--gold);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(5, 8, 12, 0.82);
+      background: rgba(5, 8, 12, 0.84);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -689,8 +760,14 @@
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       padding: 22px;
+      position: relative;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
       animation: panelAppear 0.26s var(--ease-tactical);
+    }
+
+    .modal-card.transfer-modal {
+      max-width: 780px;
+      overflow-x: hidden;
     }
 
     .dossier-grid-view {
@@ -726,6 +803,7 @@
       background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 8px;
+      margin-bottom: 20px;
     }
 
     table {
@@ -783,7 +861,7 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 0.62rem;
+      font-size: 0.58rem;
       font-weight: 500;
       padding: 6px 2px;
       border-radius: 6px;
@@ -851,11 +929,12 @@
         <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
           <path d="M32 4L54 13V30C54 44.5 44.6 55.8 32 60C19.4 55.8 10 44.5 10 30V13L32 4Z" fill="#121822" stroke="#D4A853" stroke-width="2.2"/>
           <path d="M32 9L49 16V29.5C49 41.2 41.7 50.4 32 54.2C22.3 50.4 15 41.2 15 29.5V16L32 9Z" stroke="#D4A853" stroke-opacity="0.35" stroke-width="1"/>
-          <path d="M32 16V46M24 23V35C24 38.5 27.5 41 32 41C36.5 41 40 38.5 40 35V23M24 31H40M28 20L32 16L36 20" stroke="#D4A853" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 33L32 19L48 33L38 31L32 39L26 31L16 33Z" fill="#D4A853"/>
         </svg>
       </div>
 
       <h1 class="login-title">ДБ «РЕДУТ» СБУ</h1>
+      <div class="login-motto">«Виявити. Документувати. Нейтралізувати.»</div>
       <p class="login-subtitle">Закрита інформаційна система — вхід для особового складу</p>
 
       <div class="badge-row">
@@ -868,7 +947,7 @@
       <form id="login-form">
         <div class="field-group">
           <label class="field-label" for="login-id">Позивний або номер жетона</label>
-          <input class="input-tactical" id="login-id" type="text" placeholder="Напр.: RDT-01" autocomplete="username" required />
+          <input class="input-tactical" id="login-id" type="text" placeholder="Напр.: [ДБР | КМД | 001 | #253]" autocomplete="username" required />
         </div>
 
         <div class="field-group">
@@ -881,12 +960,18 @@
         </button>
       </form>
 
+      <div style="margin-top: 10px;">
+        <button type="button" class="btn-tactical btn-outline" style="width: 100%; font-size: 0.82rem; padding: 9px 14px;" onclick="openTransferModal()">
+          Рапорт на переведення до ДБ «Редут» (діючим працівникам СБУ)
+        </button>
+      </div>
+
       <div class="status-line">
         <span class="pulse-dot"></span>
         <span>Захищений канал зв'язку активний</span>
       </div>
 
-      <div class="sokil-platform-line" id="sokil-platform-status">ПЛАТФОРМА: СОКІЛ v1.0 BETA • КАНАЛ ЗАХИЩЕНО</div>
+      <div class="sokil-platform-line" id="sokil-platform-status">ПЛАТФОРМА: СОКІЛ v1.1 BETA • КАНАЛ ЗАХИЩЕНО</div>
 
       <p class="login-hint">
         Доступ надається виключно керівництвом Департаменту безпеки «Редут». Спроби несанкціонованого підключення фіксуються в журналі безпеки.
@@ -906,16 +991,17 @@
         <div class="brand-mini">
           <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
             <path d="M32 4L54 13V30C54 44.5 44.6 55.8 32 60C19.4 55.8 10 44.5 10 30V13L32 4Z" fill="#121822" stroke="#D4A853" stroke-width="2.5"/>
-            <path d="M32 16V46M24 23V35C24 38.5 27.5 41 32 41C36.5 41 40 38.5 40 35V23M24 31H40" stroke="#D4A853" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M16 33L32 19L48 33L38 31L32 39L26 31L16 33Z" fill="#D4A853"/>
           </svg>
           <div>
             <div class="brand-mini-title">ТЕРМІНАЛ «РЕДУТ»</div>
-            <div class="brand-mini-sub" id="topbar-sokil-sub">СОКІЛ v1.0 BETA • СБУ ДСК</div>
+            <div class="brand-mini-sub" id="topbar-sokil-sub">СОКІЛ v1.1 BETA • СБУ ДСК</div>
           </div>
         </div>
 
         <nav class="desktop-nav" id="desktop-nav">
           <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">Зведення</button>
+          <button class="nav-tab" data-tab="priority" onclick="switchTab('priority')">Пріоритетні цілі</button>
           <button class="nav-tab" data-tab="targets" onclick="switchTab('targets')">Картотека об'єктів</button>
           <button class="nav-tab" data-tab="reports" onclick="switchTab('reports')">Рапорти</button>
           <button class="nav-tab" data-tab="guide" onclick="switchTab('guide')">Довідник</button>
@@ -938,7 +1024,7 @@
         <div class="page-header">
           <div>
             <h2 class="page-title">Оперативне зведення департаменту</h2>
-            <p class="page-desc">Актуальні накази, новини, призначення та журнал активності</p>
+            <p class="page-desc">Актуальні накази, новини, призначення та журнал активності • ДБ «Редут» СБУ</p>
           </div>
           <span class="badge-restricted">ГРИФ: ЦІЛКОМ ТАЄМНО</span>
         </div>
@@ -949,8 +1035,8 @@
             <div class="stat-val" id="stat-targets">0</div>
           </div>
           <div class="card-tactical">
-            <div class="stat-label">Зареєстрованих рапортів</div>
-            <div class="stat-val" id="stat-reports">0</div>
+            <div class="stat-label">Пріоритетних цілей (Премія)</div>
+            <div class="stat-val" id="stat-priority">0</div>
           </div>
           <div class="card-tactical">
             <div class="stat-label">Активний особовий склад</div>
@@ -995,12 +1081,67 @@
         </div>
       </section>
 
+      <!-- 1.5 ПРІОРИТЕТНІ ЦІЛІ ТА ПРЕМІЇ ЗА ЗАТРИМАННЯ -->
+      <section id="tab-priority" class="section-page">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Пріоритетні цілі та преміальний фонд</h2>
+            <p class="page-desc">Ключові розшукувані фігуранти ОЗГ у фокусі департаменту із зазначенням премії за затримання</p>
+          </div>
+          <button class="btn-tactical btn-gold btn-sm" id="btn-toggle-priority-box" style="display:none;" onclick="toggleBox('new-priority-box')">
+            + Додати пріоритетну ціль
+          </button>
+        </div>
+
+        <div id="new-priority-box" class="card-tactical" style="display:none; margin-bottom:20px; border-color:var(--border-strong);">
+          <h3 style="font-size:0.95rem; margin-bottom:14px; color:var(--gold);">Нова пріоритетна ціль на затримання</h3>
+          <form id="priority-form" class="grid-2">
+            <div class="field-group">
+              <label class="field-label">ПІБ або Кличка розшукуваного</label>
+              <input class="input-tactical" id="p-name" required placeholder="Напр.: Соколов Максим («Князь»)" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Премія за затримання</label>
+              <input class="input-tactical" id="p-reward" required placeholder="Напр.: 500 000 грн / Позачергове підвищення" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">ОЗГ / Напрямок розробки</label>
+              <input class="input-tactical" id="p-org" placeholder="ОЗГ «Східний синдикат»" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Транспорт / Останні координати</label>
+              <input class="input-tactical" id="p-vehicle" placeholder="Чорний Range Rover, район порту" />
+            </div>
+            <div class="field-group" style="grid-column: 1 / -1;">
+              <label class="field-label">Умови затримання та особливі прикмети</label>
+              <textarea class="textarea-tactical" id="p-notes" required placeholder="Озброєний, затримання проводити із залученням групи підтримки..."></textarea>
+            </div>
+            <div class="photo-attach-bar" style="grid-column: 1 / -1;">
+              <div>
+                <div style="font-size:0.8rem; color:#fff; font-weight:600;">Фото орієнтування (за бажанням)</div>
+                <div id="priority-photo-status" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-dim);">Фото не прикріплено</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-tactical btn-outline btn-sm" onclick="openPhotoModal('priority')">+ Додати / змінити фото</button>
+                <button type="button" class="btn-tactical btn-danger btn-sm" id="priority-photo-clear" style="display:none;" onclick="clearDraftPhoto('priority')">Прибрати</button>
+              </div>
+            </div>
+            <div style="grid-column: 1 / -1; display:flex; gap:10px;">
+              <button type="submit" class="btn-tactical btn-gold btn-sm">Оголосити ціль</button>
+              <button type="button" class="btn-tactical btn-outline btn-sm" onclick="toggleBox('new-priority-box')">Скасувати</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="grid-2" id="priority-list"></div>
+      </section>
+
       <!-- 2. КАРТОТЕКА ОБ'ЄКТІВ -->
       <section id="tab-targets" class="section-page">
         <div class="page-header">
           <div>
             <h2 class="page-title">Оперативна картотека об'єктів</h2>
-            <p class="page-desc">Досьє на фігурантів, лідерів ОЗУ та завербованих інформаторів</p>
+            <p class="page-desc">Досьє на фігурантів, лідерів ОЗГ та завербованих інформаторів</p>
           </div>
           <button class="btn-tactical btn-gold btn-sm" id="btn-toggle-target-form" onclick="toggleBox('new-target-box')">+ Нове досьє</button>
         </div>
@@ -1025,7 +1166,7 @@
               <input class="input-tactical" id="t-vehicle" placeholder="Чорний BMW M5, д/н КА7777ВР" />
             </div>
             <div class="field-group">
-              <label class="field-label">Причетність (ОЗУ / Держструктура)</label>
+              <label class="field-label">Причетність (ОЗГ / Держструктура)</label>
               <input class="input-tactical" id="t-org" placeholder="Нелегальне угруповання / Посередник" />
             </div>
             <div class="field-group" style="grid-column: 1 / -1;">
@@ -1103,12 +1244,12 @@
         <div id="reports-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
       </section>
 
-      <!-- 4. ДОВІДНИК З ПОВНИМ КЕРУВАННЯМ ДЛЯ РІВНЯ 3 -->
+      <!-- 4. ДОВІДНИК ТА ПОЛОЖЕННЯ ПРО ДБР (СТ. 82–96) -->
       <section id="tab-guide" class="section-page">
         <div class="page-header">
           <div>
-            <h2 class="page-title">Службовий довідник та пам'ятка бійця</h2>
-            <p class="page-desc">Тен-коди, інструкції та регламенти ДБ «Редут»</p>
+            <h2 class="page-title">Службовий довідник та положення ДБ «Редут»</h2>
+            <p class="page-desc">Тен-коди, регламенти, структура управлінь та формати жетонів (Розділ XIII)</p>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
             <button class="btn-tactical btn-gold btn-sm" id="btn-toggle-guide-box" style="display:none;" onclick="openGuideEditor()">+ Додати запис</button>
@@ -1116,7 +1257,6 @@
           </div>
         </div>
 
-        <!-- Форма додавання / редагування запису довідника (лише Рівень 3) -->
         <div id="guide-editor-box" class="card-tactical" style="display:none; margin-bottom:20px; border-color:var(--border-strong);">
           <h3 id="guide-editor-title" style="font-size:0.95rem; color:var(--gold); margin-bottom:14px;">Новий запис у довіднику</h3>
           <form id="guide-form" class="grid-2">
@@ -1143,7 +1283,7 @@
           </form>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-2" style="margin-bottom:16px;">
           <div class="card-tactical">
             <h3 style="font-size: 0.98rem; color: var(--gold); margin-bottom: 12px;">Оперативні тен-коди та сигнали</h3>
             <div id="guide-codes-list" style="display:flex; flex-direction:column; gap:8px;"></div>
@@ -1152,6 +1292,27 @@
           <div class="card-tactical">
             <h3 style="font-size: 0.98rem; color: var(--gold); margin-bottom: 12px;">Правила конспірації та регламент</h3>
             <div id="guide-rules-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+
+        <div class="card-tactical">
+          <h3 style="font-size:0.98rem; color:var(--gold); margin-bottom:10px;">Структура ДБ «Редут» та стандарт службових жетонів (ст. 84.2–95.3)</h3>
+          <div class="grid-2" style="font-size:0.82rem; color:var(--text-muted);">
+            <div style="background:rgba(0,0,0,0.22); padding:12px; border-radius:6px; border:1px solid rgba(255,255,255,0.05);">
+              <strong style="color:#fff; display:block; margin-bottom:6px;">Командування (КМД) та Управління</strong>
+              <div>• Директор ДБ «Редут» (від полковника СБУ): код <code style="color:var(--gold);">001</code> — <code style="color:var(--gold);">[ДБР | КМД | 001 | #ID]</code></div>
+              <div>• Заступник — УОР «ВЕКТОР»: код <code style="color:var(--gold);">002</code></div>
+              <div>• Заступник — УАД «КОНТУР»: код <code style="color:var(--gold);">003</code></div>
+              <div style="margin-top:6px;">• УОР «ВЕКТОР»: Старший оперативний офіцер (<code style="color:var(--gold);">УОР-011</code>), Оперативний офіцер (<code style="color:var(--gold);">УОР-012</code>)</div>
+              <div>• УАД «КОНТУР»: Агент (<code style="color:var(--gold);">УАД-022</code>), Позаштатний агент (<code style="color:var(--gold);">УАД-033</code>)</div>
+            </div>
+            <div style="background:rgba(0,0,0,0.22); padding:12px; border-radius:6px; border:1px solid rgba(255,255,255,0.05);">
+              <strong style="color:#fff; display:block; margin-bottom:6px;">Рівні допуску в терміналі «СОКІЛ»</strong>
+              <div>• <strong style="color:#ff9c9c;">Рівень 4:</strong> Начальник / Директор ДБ «Редут» (повне адміністрування, кадри, новини, цілі)</div>
+              <div>• <strong style="color:var(--gold);">Рівень 3:</strong> Заступники начальника та Голова/Генерал СБУ (новини, пріоритетні цілі, права рівня 2)</div>
+              <div>• <strong style="color:var(--green-ok);">Рівень 2:</strong> Оперативний склад / Агенти (картотека об'єктів, рапорти, довідник)</div>
+              <div>• <strong style="color:var(--text-main);">Рівень 1:</strong> Курсанти / Слухачі (зведення, довідник, подача рапортів, особова справа)</div>
+            </div>
           </div>
         </div>
       </section>
@@ -1188,7 +1349,7 @@
               </div>
               <div class="field-group">
                 <label class="field-label">Спеціалізація / Підрозділ</label>
-                <input class="input-tactical" id="d-spec" required placeholder="Контррозвідка / Штурмова група" />
+                <input class="input-tactical" id="d-spec" required placeholder="УОР «Вектор» / УАД «Контур»" />
               </div>
               <div class="field-group">
                 <label class="field-label">Ігровий номер телефону</label>
@@ -1238,12 +1399,12 @@
         </div>
       </section>
 
-      <!-- 6. ПАНЕЛЬ КОМАНДИРА (ЗВАННЯ, ПРИЗНАЧЕННЯ НА ПОСАДУ, ДОСТУПИ) -->
+      <!-- 6. ПАНЕЛЬ КОМАНДИРА (РІВНІ 1–4, РАПОРТИ НА ПЕРЕВЕДЕННЯ, КАДРИ) -->
       <section id="tab-admin" class="section-page">
         <div class="page-header">
           <div>
-            <h2 class="page-title">Керування доступом та кадрами</h2>
-            <p class="page-desc">Видача жетонів, присвоєння звань, призначення на посади з автопостом у новини та перегляд досьє</p>
+            <h2 class="page-title">Керування доступом, кадрами та переведеннями</h2>
+            <p class="page-desc">Видача жетонів, рівні допуску 1–4, призначення на посади та розгляд рапортів на переведення</p>
           </div>
           <button class="btn-tactical btn-gold btn-sm" onclick="toggleBox('new-user-box')">+ Видати новий доступ</button>
         </div>
@@ -1252,8 +1413,8 @@
           <h3 style="font-size: 0.95rem; margin-bottom: 14px; color: var(--gold);">Створення облікового запису бійця</h3>
           <form id="create-user-form" class="grid-3">
             <div class="field-group" style="margin-bottom: 0;">
-              <label class="field-label">Номер жетона (Логін)</label>
-              <input class="input-tactical" id="u-id" required placeholder="RDT-12" />
+              <label class="field-label">Номер жетона / Логін</label>
+              <input class="input-tactical" id="u-id" required placeholder="[ДБР | ВЕКТОР | УОР-012 | #301]" />
             </div>
             <div class="field-group" style="margin-bottom: 0;">
               <label class="field-label">Позивний</label>
@@ -1263,10 +1424,11 @@
               <label class="field-label">Пароль та рівень допуску</label>
               <div style="display: flex; gap: 8px;">
                 <input class="input-tactical" id="u-pass" required placeholder="Пароль" />
-                <select class="select-tactical" id="u-role" style="width: 120px;">
+                <select class="select-tactical" id="u-role" style="width: 128px;">
                   <option value="1">Рівень 1</option>
                   <option value="2">Рівень 2</option>
                   <option value="3">Рівень 3</option>
+                  <option value="4">Рівень 4</option>
                 </select>
               </div>
             </div>
@@ -1293,17 +1455,130 @@
             <tbody id="admin-users-tbody"></tbody>
           </table>
         </div>
+
+        <div class="card-tactical">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <h3 style="font-size:0.98rem; color:var(--gold);">Рапорти на переведення до ДБ «Редут»</h3>
+            <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim);">ЗАЯВКИ З ЕКРАНУ АВТОРИЗАЦІЇ</span>
+          </div>
+          <div id="transfers-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
       </section>
     </div>
 
     <nav class="mobile-bottom-nav">
       <button class="mob-nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span>Зведення</span></button>
+      <button class="mob-nav-btn" data-tab="priority" onclick="switchTab('priority')"><span>Цілі</span></button>
       <button class="mob-nav-btn" data-tab="targets" onclick="switchTab('targets')"><span>Об'єкти</span></button>
       <button class="mob-nav-btn" data-tab="reports" onclick="switchTab('reports')"><span>Рапорти</span></button>
       <button class="mob-nav-btn" data-tab="guide" onclick="switchTab('guide')"><span>Довідник</span></button>
       <button class="mob-nav-btn" data-tab="dossier" onclick="switchTab('dossier')"><span>Досьє</span></button>
       <button class="mob-nav-btn" data-tab="admin" id="nav-admin-mobile" onclick="switchTab('admin')"><span>Доступ</span></button>
     </nav>
+  </div>
+
+  <!-- Модальне вікно рапорту на переведення до ДБ «Редут» -->
+  <div id="transfer-modal" class="modal-backdrop" onclick="if(event.target === this) closeTransferModal()">
+    <div class="modal-card transfer-modal">
+      <div class="ribbon-dsk">ДСК</div>
+
+      <div style="text-align:center; border-bottom:1px solid rgba(212,168,83,0.22); padding-bottom:14px; margin-bottom:16px;">
+        <div style="width:62px; height:62px; margin:0 auto 10px; border-radius:50%; background:radial-gradient(circle, rgba(212,168,83,0.16) 0%, transparent 72%); border:1px solid var(--border-strong); display:flex; align-items:center; justify-content:center;">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+            <path d="M32 4L54 13V30C54 44.5 44.6 55.8 32 60C19.4 55.8 10 44.5 10 30V13L32 4Z" fill="#121822" stroke="#D4A853" stroke-width="2.4"/>
+            <path d="M16 33L32 19L48 33L38 31L32 39L26 31L16 33Z" fill="#D4A853"/>
+          </svg>
+        </div>
+        <div style="font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.12em; color:var(--gold);">СЛУЖБА БЕЗПЕКИ • ДЕПАРТАМЕНТ БЕЗПЕКИ «РЕДУТ»</div>
+        <h3 style="font-size:1.15rem; color:#fff; letter-spacing:0.06em; margin-top:4px;">РАПОРТ НА ПЕРЕВЕДЕННЯ</h3>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Для діючих співробітників СБУ • «Виявити. Документувати. Нейтралізувати.»</p>
+      </div>
+
+      <form id="transfer-form">
+        <div class="transfer-section-box">
+          <div class="transfer-sec-title">I. Особисті та службові дані (IC)</div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="tr-fullname">Ім'я та прізвище (IC)</label>
+              <input class="input-tactical" id="tr-fullname" required placeholder="Іванченко Олег Петрович" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="tr-static">ID / Номер жетона СБУ</label>
+              <input class="input-tactical" id="tr-static" required placeholder="SBU-418 / #418" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="tr-rank">Поточне звання та посада в СБУ</label>
+              <input class="input-tactical" id="tr-rank" required placeholder="Старший лейтенант, оперуповноважений" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="tr-unit">Поточний підрозділ СБУ</label>
+              <input class="input-tactical" id="tr-unit" required placeholder="Територіальне управління / ГСУ" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="tr-target-dept">Бажане управління ДБ «Редут»</label>
+              <select class="select-tactical" id="tr-target-dept">
+                <option value="УОР «ВЕКТОР» (Оперативний офіцер)">УОР «ВЕКТОР» — Оперативний офіцер</option>
+                <option value="УАД «КОНТУР» (Агент)">УАД «КОНТУР» — Агент</option>
+                <option value="УАД «КОНТУР» (Позаштатний агент)">УАД «КОНТУР» — Позаштатний агент</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="tr-phone">Номер телефону (IC)</label>
+              <input class="input-tactical" id="tr-phone" required placeholder="+380 (63) 000-00-00" />
+            </div>
+          </div>
+        </div>
+
+        <div class="transfer-section-box">
+          <div class="transfer-sec-title">II. Документи, допуски та фіксація</div>
+          <div class="transfer-check-grid">
+            <label class="transfer-check-item"><input type="checkbox" id="tr-doc-passport" required /> Паспорт громадянина</label>
+            <label class="transfer-check-item"><input type="checkbox" id="tr-doc-med" required /> Дійсна медична картка</label>
+            <label class="transfer-check-item"><input type="checkbox" id="tr-doc-id" required /> Службове посвідчення СБУ</label>
+            <label class="transfer-check-item"><input type="checkbox" id="tr-doc-clean" required /> Відсутність стягнень / розшуку</label>
+          </div>
+
+          <div class="photo-attach-bar" style="margin-top:12px; margin-bottom:0;">
+            <div>
+              <div style="font-size:0.8rem; color:#fff; font-weight:600;">Фото / Скріншот посвідчення або трудової (за бажанням)</div>
+              <div id="transfer-photo-status" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-dim);">Фото не прикріплено</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-tactical btn-outline btn-sm" onclick="openPhotoModal('transfer')">+ Завантажити фото</button>
+              <button type="button" class="btn-tactical btn-danger btn-sm" id="transfer-photo-clear" style="display:none;" onclick="clearDraftPhoto('transfer')">Прибрати</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="transfer-section-box">
+          <div class="transfer-sec-title">III. Служба, мотивація та спецзв'язок (OOC)</div>
+          <div class="field-group">
+            <label class="field-label" for="tr-reason">Причина та мотивація переведення до ДБ «Редут»</label>
+            <textarea class="textarea-tactical" id="tr-reason" required placeholder="Опишіть досвід ОРМ, боротьби з ОЗГ та чому хочете служити в ДБ «Редут»..."></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="tr-discord">Discord для зв'язку (OOC)</label>
+              <input class="input-tactical" id="tr-discord" required placeholder="username_sbu" />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="tr-online">Середній онлайн та часовий пояс</label>
+              <input class="input-tactical" id="tr-online" required placeholder="3–4 год/день, 18:00–22:00 EET" />
+            </div>
+          </div>
+        </div>
+
+        <label class="transfer-check-item" style="margin-bottom:14px;">
+          <input type="checkbox" id="tr-confirm" required />
+          <span>Підтверджую достовірність даних, дотримання закону «Про СБУ» та згоду на перевірку керівництвом ДБ «Редут».</span>
+        </label>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-tactical btn-outline" onclick="closeTransferModal()">Скасувати</button>
+          <button type="submit" class="btn-tactical btn-gold">Подати рапорт на переведення</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Модальне вікно опціонального фото («вискакувач») -->
@@ -1364,10 +1639,9 @@
   </div>
 
   <div id="toast" class="toast"></div>
-
   <script>
     // ================= ВЕРСІЯ ПЛАТФОРМИ «СОКІЛ» =================
-    const SOKIL_VERSION = 'v1.0 BETA';
+    const SOKIL_VERSION = 'v1.1 BETA';
 
     // ================= ПІДКЛЮЧЕННЯ ДО SUPABASE =================
     const SUPABASE_URL = 'https://liumuhshtoksykhpzira.supabase.co';
@@ -1380,39 +1654,56 @@
       'капітан', 'майор', 'підполковник', 'полковник', 'генерал'
     ];
 
+    // Рівні допуску:
+    // 4 — Начальник / Директор ДБ «Редут»
+    // 3 — Заступники начальника та Голова / Генерал СБУ
+    // 2 — Оперативний склад / Агенти
+    // 1 — Курсанти / Слухачі
+    function hasCommandRights(user) {
+      return Boolean(user && user.role >= 3); // Рівень 3 (заступники / Голова СБУ) і 4 (начальник)
+    }
+
+    function hasFullAdminRights(user) {
+      return Boolean(user && user.role >= 4); // Рівень 4 (начальник)
+    }
+
+    function hasOperRights(user) {
+      return Boolean(user && user.role >= 2);
+    }
+
     const DEFAULT_STATE = {
       users: [
         {
-          id: 'RDT-01', pass: 'redut1', callsign: 'ГРОМ',
-          rank: 'полковник', position: 'Начальник ДБ «Редут»',
-          role: 3, active: true, dossierLocked: true,
+          id: '[ДБР | КМД | 001 | #253]', pass: 'redut1', callsign: 'ГРОМ',
+          rank: 'полковник', position: 'Директор ДБ «Редут»',
+          role: 4, active: true, dossierLocked: true,
           commanderNote: 'Допуск до державної таємниці найвищої категорії.',
           dossier: {
             fullname: 'Мельник Тарас Ігорович', callsign: 'ГРОМ', discord: 'grom_sbu',
-            spec: 'Керівництво департаменту', phone: '+380 (67) 001-01-01',
+            spec: 'Командування Департаменту (КМД)', phone: '+380 (67) 001-01-01',
             card: '4441 1144 9001 7712', address: 'м. Київ, вул. Володимирська, 33, кв. 12',
             marital: 'married', spouse: 'Мельник Олена Сергіївна, паспорт № 0019482',
             vehicles: [{ model: 'Toyota Land Cruiser 200', plate: 'АА0101СБ', techpass: 'ТХП-884120' }],
-            bio: 'Керівник департаменту внутрішньої безпеки та контррозвідувального захисту.'
+            bio: 'Директор Департаменту безпеки «Редут» СБУ. Виявити. Документувати. Нейтралізувати.'
           }
         },
         {
-          id: 'RDT-04', pass: 'oper2', callsign: 'СОКІЛ',
-          rank: 'капітан', position: 'Старший оперативник',
+          id: '[ДБР | ВЕКТОР | УОР-011 | #254]', pass: 'oper2', callsign: 'СОКІЛ',
+          rank: 'капітан', position: 'Старший оперативний офіцер УОР «ВЕКТОР»',
           role: 2, active: true, dossierLocked: true,
-          commanderNote: 'Закріплений за напрямком зовнішнього спостереження.',
+          commanderNote: 'Закріплений за напрямком оперативної розробки ОЗГ.',
           dossier: {
             fullname: 'Коваленко Андрій Олегович', callsign: 'СОКІЛ', discord: 'sokil_op',
-            spec: 'Оперативний відділ', phone: '+380 (50) 412-88-19',
+            spec: 'Управління оперативної розробки «Вектор»', phone: '+380 (50) 412-88-19',
             card: '5168 7554 3310 4920', address: 'м. Київ, просп. Перемоги, 48, кв. 104',
             marital: 'single', spouse: '',
             vehicles: [{ model: 'Skoda Superb', plate: 'КА4419ВР', techpass: 'ТХП-551902' }],
-            bio: 'Проведення оперативно-розшукових заходів та зовнішнього спостереження.'
+            bio: 'Проведення оперативно-розшукових заходів та документування учасників ОЗГ.'
           }
         },
         {
-          id: 'RDT-09', pass: 'kursant3', callsign: 'ТИХИЙ',
-          rank: 'курсант', position: 'Слухач академії',
+          id: '[ДБР | КОНТУР | УАД-033 | #255]', pass: 'kursant3', callsign: 'ТИХИЙ',
+          rank: 'курсант', position: 'Позаштатний агент / Слухач',
           role: 1, active: true, dossierLocked: false, commanderNote: '',
           dossier: {
             fullname: '', callsign: 'ТИХИЙ', discord: '', spec: '',
@@ -1420,13 +1711,26 @@
           }
         }
       ],
+      priorityTargets: [
+        {
+          id: 1,
+          name: 'Кравчук Віктор («Сєдой»)',
+          reward: '750 000 грн + Позачергове звання',
+          org: 'ОЗГ «Північ» (Координатор збуту)',
+          vehicle: 'Чорний Mercedes G63, д/н АА0013ОО',
+          notes: 'Пріоритетна ціль ДБ «Редут». Затримання здійснювати за силової підтримки, фіксувати всі докази на боді-камеру.',
+          author: 'ГРОМ',
+          photo: ''
+        }
+      ],
+      transfers: [],
       news: [
         {
           id: 1,
-          title: 'Наказ керівництва ДБ «Редут» №14',
+          title: 'Наказ керівництва ДБ «Редут» №15',
           author: 'ГРОМ',
           date: 'Сьогодні',
-          body: 'Усім оперативникам при виявленні підозрілих осіб біля режимних об\'єктів фіксувати державні номери транспорту та вносити дані до «Картотеки об\'єктів». Новоприбулим курсантам заповнити «Особову справу» протягом 24 годин.'
+          body: 'Платформу оновлено до СОКІЛ v1.1 BETA. Введено розділ «Пріоритетні цілі» з преміями за затримання та форму рапортів на переведення для діючих співробітників СБУ.'
         }
       ],
       guide: [
@@ -1458,7 +1762,7 @@
       ],
       audit: [
         { time: '14:20', text: 'СОКІЛ зареєстрував рапорт про перевірку периметра.' },
-        { time: '12:05', text: 'ГРОМ опублікував Наказ керівництва №14.' }
+        { time: '12:05', text: 'ГРОМ опублікував Наказ керівництва №15.' }
       ]
     };
 
@@ -1469,7 +1773,7 @@
     // Чернетки фото для поточного відкритого модал-вікна
     let activePhotoScope = null;
     let tempModalPhoto = '';
-    const draftPhotos = { target: '', report: '' };
+    const draftPhotos = { target: '', report: '', priority: '', transfer: '' };
 
     function applySokilBranding() {
       const loginEl = document.getElementById('sokil-platform-status');
@@ -1481,6 +1785,8 @@
     function normalizeState(raw) {
       return {
         users: Array.isArray(raw?.users) && raw.users.length ? raw.users : structuredClone(DEFAULT_STATE.users),
+        priorityTargets: Array.isArray(raw?.priorityTargets) ? raw.priorityTargets : structuredClone(DEFAULT_STATE.priorityTargets),
+        transfers: Array.isArray(raw?.transfers) ? raw.transfers : [],
         news: Array.isArray(raw?.news) ? raw.news : structuredClone(DEFAULT_STATE.news),
         guide: Array.isArray(raw?.guide) ? raw.guide : structuredClone(DEFAULT_STATE.guide),
         targets: Array.isArray(raw?.targets) ? raw.targets : structuredClone(DEFAULT_STATE.targets),
@@ -1603,20 +1909,29 @@
       document.getElementById('login-view').style.display = 'none';
       document.getElementById('app-view').style.display = 'block';
 
-      const roleNames = { 3: 'НАЧАЛЬНИК [3]', 2: 'ОПЕРАТИВНИК [2]', 1: 'КУРСАНТ [1]' };
-      document.getElementById('header-callsign').textContent = `${user.id} // ${user.callsign}`;
+      const roleNames = {
+        4: 'НАЧАЛЬНИК [4]',
+        3: 'КЕРІВНИЦТВО / СБУ [3]',
+        2: 'ОПЕРАТИВНИК [2]',
+        1: 'КУРСАНТ [1]'
+      };
+      document.getElementById('header-callsign').textContent = `${user.callsign}`;
       const badge = document.getElementById('header-role-badge');
-      badge.textContent = roleNames[user.role];
+      badge.textContent = roleNames[user.role] || `РІВЕНЬ [${user.role}]`;
       badge.className = `role-badge role-${user.role}`;
 
-      const isAdmin = user.role === 3;
-      document.getElementById('nav-admin-desktop').style.display = isAdmin ? 'flex' : 'none';
-      document.getElementById('nav-admin-mobile').style.display = isAdmin ? 'flex' : 'none';
-      document.getElementById('btn-toggle-news-box').style.display = isAdmin ? 'inline-flex' : 'none';
-      document.getElementById('btn-toggle-guide-box').style.display = isAdmin ? 'inline-flex' : 'none';
-      document.getElementById('btn-toggle-target-form').style.display = user.role >= 2 ? 'inline-flex' : 'none';
+      const isFullAdmin = hasFullAdminRights(user);
+      const isCmd = hasCommandRights(user);
+      const isOper = hasOperRights(user);
 
-      addAudit(`${user.callsign} (${user.id}) увійшов до системи.`);
+      document.getElementById('nav-admin-desktop').style.display = isFullAdmin ? 'flex' : 'none';
+      document.getElementById('nav-admin-mobile').style.display = isFullAdmin ? 'flex' : 'none';
+      document.getElementById('btn-toggle-news-box').style.display = isCmd ? 'inline-flex' : 'none';
+      document.getElementById('btn-toggle-priority-box').style.display = isCmd ? 'inline-flex' : 'none';
+      document.getElementById('btn-toggle-guide-box').style.display = isFullAdmin ? 'inline-flex' : 'none';
+      document.getElementById('btn-toggle-target-form').style.display = isOper ? 'inline-flex' : 'none';
+
+      addAudit(`${user.callsign} увійшов до системи (рівень допуску ${user.role}).`);
       renderAll();
       saveState();
       switchTab('dashboard');
@@ -1651,16 +1966,17 @@
     function renderAll() {
       applySokilBranding();
       document.getElementById('stat-targets').textContent = state.targets.length;
-      document.getElementById('stat-reports').textContent = state.reports.length;
+      document.getElementById('stat-priority').textContent = (state.priorityTargets || []).length;
       document.getElementById('stat-staff').textContent = state.users.filter(u => u.active).length;
 
       renderNews();
       renderAudit();
+      renderPriorityTargets();
       renderTargets();
       renderReports();
       renderGuide();
       renderDossier();
-      if (currentUser.role === 3) renderAdmin();
+      if (hasFullAdminRights(currentUser)) renderAdmin();
     }
 
     function renderAudit() {
@@ -1674,10 +1990,10 @@
       `).join('');
     }
 
-    // Новини
+    // ================= НОВИНИ (РІВНІ 3 І 4) =================
     function renderNews() {
       const list = document.getElementById('news-list');
-      const isAdmin = currentUser && currentUser.role === 3;
+      const canManageNews = hasCommandRights(currentUser);
       const items = state.news || [];
 
       if (!items.length) {
@@ -1691,7 +2007,7 @@
             <strong style="color:#fff; font-size:0.94rem;">${item.title}</strong>
             <div style="display:flex; align-items:center; gap:8px;">
               <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-dim);">${item.author} • ${item.date}</span>
-              ${isAdmin ? `<button class="btn-tactical btn-danger btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="deleteNews(${item.id})">Видалити</button>` : ''}
+              ${canManageNews ? `<button class="btn-tactical btn-danger btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="deleteNews(${item.id})">Видалити</button>` : ''}
             </div>
           </div>
           <p style="font-size:0.86rem; color:var(--text-muted); line-height:1.55;">${item.body}</p>
@@ -1714,7 +2030,7 @@
 
     document.getElementById('news-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!currentUser || currentUser.role !== 3) return;
+      if (!hasCommandRights(currentUser)) return;
       const title = document.getElementById('n-title').value.trim();
       const body = document.getElementById('n-body').value.trim();
       publishAutoNews(title, body, currentUser.callsign);
@@ -1728,13 +2044,203 @@
     });
 
     function deleteNews(id) {
-      if (!currentUser || currentUser.role !== 3) return;
+      if (!hasCommandRights(currentUser)) return;
       state.news = (state.news || []).filter(n => n.id !== id);
       addAudit(`${currentUser.callsign} видалив службову публікацію.`);
       saveState();
       renderNews();
       renderAudit();
       showToast('Публікацію видалено.');
+    }
+
+    // ================= ПРІОРИТЕТНІ ЦІЛІ (РІВНІ 3 І 4) =================
+    function copyPriorityTarget(id) {
+      const p = (state.priorityTargets || []).find(x => String(x.id) === String(id));
+      if (!p) return;
+      const text = [
+        `[СОКІЛ ${SOKIL_VERSION} • ДБ «РЕДУТ» СБУ — ПРІОРИТЕТНА ЦІЛЬ]`,
+        `ФІГУРАНТ: ${p.name}`,
+        `ПРЕМІЯ ЗА ЗАТРИМАННЯ: ${p.reward}`,
+        `ОЗГ / НАПРЯМОК: ${p.org || 'Невідомо'}`,
+        `ТЗ / КООРДИНАТИ: ${p.vehicle || 'Не встановлено'}`,
+        `УМОВИ: ${p.notes}`,
+        p.photo && p.photo.startsWith('http') ? `ФОТО: ${p.photo}` : (p.photo ? 'ФОТО: Прикріплено' : ''),
+        `ОГОЛОСИВ: ${p.author}`
+      ].filter(Boolean).join('\n');
+      copyTextToClipboard(text, 'Орієнтування цілі');
+    }
+
+    function renderPriorityTargets() {
+      const container = document.getElementById('priority-list');
+      if (!container) return;
+      const items = state.priorityTargets || [];
+      const canManage = hasCommandRights(currentUser);
+
+      if (!items.length) {
+        container.innerHTML = '<div class="card-tactical" style="grid-column:1/-1; color:var(--text-muted); font-size:0.86rem;">Наразі активних пріоритетних цілей не оголошено.</div>';
+        return;
+      }
+
+      container.innerHTML = items.map(p => `
+        <div class="card-tactical" style="border-color:rgba(224, 79, 79, 0.35);">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <div>
+              <span class="tag-status st-wanted" style="margin-bottom:6px;">ПРІОРИТЕТНА ЦІЛЬ</span>
+              <div style="font-size:1.02rem; font-weight:700; color:#fff;">${p.name}</div>
+            </div>
+            <span class="bounty-badge">ПРЕМІЯ: ${p.reward}</span>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--gold); margin-bottom:4px;">ОЗГ: ${p.org || 'Не встановлено'}</div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">ТЗ / Орієнтир: ${p.vehicle || 'Невідомо'}</div>
+          <p style="font-size:0.84rem; color:var(--text-main); background:rgba(0,0,0,0.24); padding:10px; border-radius:6px;">${p.notes}</p>
+          ${p.photo ? `<img class="evidence-photo" src="${p.photo}" alt="Фото цілі: ${p.name}" onclick="openLightbox(this.src)" title="Натисніть для збільшення" />` : ''}
+          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim);">Оголосив: ${p.author}</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-tactical btn-outline btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="copyPriorityTarget(${p.id})">Копіювати</button>
+              ${canManage ? `<button type="button" class="btn-tactical btn-danger btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="deletePriorityTarget(${p.id})">Зняти ціль</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('priority-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!hasCommandRights(currentUser)) return;
+      const name = document.getElementById('p-name').value.trim();
+      const reward = document.getElementById('p-reward').value.trim();
+      state.priorityTargets = state.priorityTargets || [];
+      state.priorityTargets.unshift({
+        id: Date.now(),
+        name,
+        reward,
+        org: document.getElementById('p-org').value.trim(),
+        vehicle: document.getElementById('p-vehicle').value.trim(),
+        notes: document.getElementById('p-notes').value.trim(),
+        photo: draftPhotos.priority || '',
+        author: currentUser.callsign
+      });
+      draftPhotos.priority = '';
+      updateDraftPhotoBadge('priority');
+      addAudit(`${currentUser.callsign} оголосив пріоритетну ціль: ${name} (премія: ${reward}).`);
+      saveState();
+      e.target.reset();
+      toggleBox('new-priority-box');
+      renderAll();
+      showToast('Пріоритетну ціль додано.');
+    });
+
+    function deletePriorityTarget(id) {
+      if (!hasCommandRights(currentUser)) return;
+      const target = (state.priorityTargets || []).find(x => String(x.id) === String(id));
+      state.priorityTargets = (state.priorityTargets || []).filter(x => String(x.id) !== String(id));
+      addAudit(`${currentUser.callsign} зняв пріоритетну ціль: ${target ? target.name : id}.`);
+      saveState();
+      renderAll();
+      showToast('Пріоритетну ціль знято.');
+    }
+
+    // ================= РАПОРТ НА ПЕРЕВЕДЕННЯ (ЕКРАН АВТОРИЗАЦІЇ) =================
+    function openTransferModal() {
+      document.getElementById('transfer-modal').classList.add('open');
+    }
+
+    function closeTransferModal() {
+      document.getElementById('transfer-modal').classList.remove('open');
+    }
+
+    document.getElementById('transfer-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const docs = [];
+      if (document.getElementById('tr-doc-passport').checked) docs.push('Паспорт');
+      if (document.getElementById('tr-doc-med').checked) docs.push('Медкартка');
+      if (document.getElementById('tr-doc-id').checked) docs.push('Посвідчення СБУ');
+      if (document.getElementById('tr-doc-clean').checked) docs.push('Без стягнень');
+
+      const fullname = document.getElementById('tr-fullname').value.trim();
+      const staticId = document.getElementById('tr-static').value.trim();
+      const targetDept = document.getElementById('tr-target-dept').value;
+      const now = new Date();
+      const dateStr = `${now.toLocaleDateString('uk-UA')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      state.transfers = state.transfers || [];
+      state.transfers.unshift({
+        id: Date.now(),
+        date: dateStr,
+        fullname,
+        staticId,
+        rank: document.getElementById('tr-rank').value.trim(),
+        unit: document.getElementById('tr-unit').value.trim(),
+        targetDept,
+        phone: document.getElementById('tr-phone').value.trim(),
+        docs,
+        reason: document.getElementById('tr-reason').value.trim(),
+        discord: document.getElementById('tr-discord').value.trim(),
+        online: document.getElementById('tr-online').value.trim(),
+        photo: draftPhotos.transfer || '',
+        status: 'На розгляді'
+      });
+
+      draftPhotos.transfer = '';
+      updateDraftPhotoBadge('transfer');
+      addAudit(`Надійшов рапорт на переведення до ДБ «Редут»: ${fullname} (${staticId}) -> ${targetDept}.`);
+      saveState();
+      e.target.reset();
+      closeTransferModal();
+      showToast('Рапорт на переведення подано на розгляд керівництву ДБ «Редут».');
+    });
+
+    function renderTransfers() {
+      const box = document.getElementById('transfers-list');
+      if (!box) return;
+      const items = state.transfers || [];
+      if (!items.length) {
+        box.innerHTML = '<div style="font-size:0.84rem; color:var(--text-muted);">Наразі рапортів на переведення немає.</div>';
+        return;
+      }
+
+      box.innerHTML = items.map(tr => `
+        <div style="padding:12px 14px; background:rgba(0,0,0,0.24); border:1px solid rgba(255,255,255,0.07); border-radius:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <div>
+              <strong style="color:#fff; font-size:0.94rem;">${tr.fullname}</strong>
+              <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--gold); margin-left:6px;">[${tr.staticId}]</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="tag-status ${tr.status === 'Погоджено' ? 'st-agent' : (tr.status === 'Відхилено' ? 'st-wanted' : 'st-watch')}">${tr.status}</span>
+              <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim);">${tr.date}</span>
+            </div>
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">
+            Звання/посада: <strong style="color:#fff;">${tr.rank}</strong> • Підрозділ СБУ: <strong style="color:#fff;">${tr.unit}</strong> • Ціль: <strong style="color:var(--gold);">${tr.targetDept}</strong>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;">
+            Тел.: <span style="font-family:var(--font-mono);">${tr.phone}</span> • Discord: <span style="font-family:var(--font-mono);">${tr.discord}</span> • Онлайн: ${tr.online}
+          </div>
+          <div style="font-size:0.76rem; color:var(--green-ok); margin-bottom:8px;">Документи: ${(tr.docs || []).join(', ') || '—'}</div>
+          <p style="font-size:0.83rem; color:var(--text-main); background:rgba(0,0,0,0.22); padding:9px 11px; border-radius:6px;">${tr.reason}</p>
+          ${tr.photo ? `<img class="evidence-photo" src="${tr.photo}" alt="Документ кандидата" onclick="openLightbox(this.src)" title="Натисніть для збільшення" />` : ''}
+          ${hasFullAdminRights(currentUser) ? `
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-tactical btn-outline btn-sm" style="padding:3px 9px; font-size:0.72rem;" onclick="setTransferStatus(${tr.id}, 'Погоджено')">Погодити</button>
+              <button type="button" class="btn-tactical btn-danger btn-sm" style="padding:3px 9px; font-size:0.72rem;" onclick="setTransferStatus(${tr.id}, 'Відхилено')">Відхилити</button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function setTransferStatus(id, status) {
+      if (!hasFullAdminRights(currentUser)) return;
+      const tr = (state.transfers || []).find(x => String(x.id) === String(id));
+      if (!tr) return;
+      tr.status = status;
+      addAudit(`${currentUser.callsign} змінив статус рапорту на переведення (${tr.fullname}) на «${status}».`);
+      saveState();
+      renderAdmin();
+      renderAudit();
+      showToast(`Статус рапорту: ${status}.`);
     }
 
     // ================= ОПЦІОНАЛЬНЕ ФОТО («ВИСКАКУВАЧ») =================
@@ -1855,7 +2361,7 @@
       });
     }
 
-    // Картотека об'єктів
+    // ================= КАРТОТЕКА ОБ'ЄКТІВ =================
     function setTargetFilter(f) {
       targetFilter = f;
       document.querySelectorAll('#target-filter-chips .chip-btn').forEach(b => {
@@ -1920,6 +2426,7 @@
 
     document.getElementById('target-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!hasOperRights(currentUser)) return;
       const name = document.getElementById('t-name').value.trim();
       state.targets.unshift({
         id: Date.now(),
@@ -1941,7 +2448,7 @@
       showToast('Досьє на об’єкт додано до картотеки.');
     });
 
-    // Рапорти
+    // ================= РАПОРТИ =================
     function copyReportText(id) {
       const r = state.reports.find(x => String(x.id) === String(id));
       if (!r) return;
@@ -1995,7 +2502,7 @@
       showToast('Рапорт зареєстровано в журналі.');
     });
 
-    // ================= ДОВІДНИК (ДОДАВАННЯ / РЕДАГУВАННЯ / ВИДАЛЕННЯ ДЛЯ РІВНЯ 3) =================
+    // ================= ДОВІДНИК =================
     function openGuideEditor(item = null) {
       const box = document.getElementById('guide-editor-box');
       box.style.display = 'block';
@@ -2015,7 +2522,7 @@
 
     document.getElementById('guide-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!currentUser || currentUser.role !== 3) return;
+      if (!hasFullAdminRights(currentUser)) return;
       const editId = document.getElementById('g-edit-id').value;
       const category = document.getElementById('g-category').value;
       const title = document.getElementById('g-title').value.trim();
@@ -2043,13 +2550,13 @@
     });
 
     function editGuideItem(id) {
-      if (!currentUser || currentUser.role !== 3) return;
+      if (!hasFullAdminRights(currentUser)) return;
       const item = (state.guide || []).find(x => String(x.id) === String(id));
       if (item) openGuideEditor(item);
     }
 
     function deleteGuideItem(id) {
-      if (!currentUser || currentUser.role !== 3) return;
+      if (!hasFullAdminRights(currentUser)) return;
       const item = (state.guide || []).find(x => String(x.id) === String(id));
       state.guide = (state.guide || []).filter(x => String(x.id) !== String(id));
       addAudit(`${currentUser.callsign} видалив запис довідника: «${item ? item.title : id}».`);
@@ -2060,7 +2567,7 @@
     }
 
     function renderGuide() {
-      const isAdmin = currentUser && currentUser.role === 3;
+      const isFullAdmin = hasFullAdminRights(currentUser);
       const items = state.guide || [];
 
       const renderBucket = (cat, targetId) => {
@@ -2076,7 +2583,7 @@
               <strong style="font-family:var(--font-mono); color:var(--gold);">${item.title}</strong>
               <span style="color:var(--text-muted);"> — ${item.desc}</span>
             </div>
-            ${isAdmin ? `
+            ${isFullAdmin ? `
               <div style="display:flex; gap:4px; flex-shrink:0;">
                 <button type="button" class="btn-tactical btn-outline btn-sm" style="padding:3px 7px; font-size:0.7rem;" onclick="editGuideItem(${item.id})">Зм.</button>
                 <button type="button" class="btn-tactical btn-danger btn-sm" style="padding:3px 7px; font-size:0.7rem;" onclick="deleteGuideItem(${item.id})">✕</button>
@@ -2188,13 +2695,13 @@
       };
       currentUser.callsign = currentUser.dossier.callsign.toUpperCase();
       currentUser.dossierLocked = true;
-      addAudit(`${currentUser.callsign} (${currentUser.id}) завірив особову справу в архіві.`);
+      addAudit(`${currentUser.callsign} завірив особову справу в архіві.`);
       saveState();
       renderAll();
       showToast('Особову справу завірено та передано в архів.');
     });
 
-    // ================= АДМІН-ПАНЕЛЬ: ЗВАННЯ, ПОСАДА З АВТОПОСТОМ, ДОСТУПИ =================
+    // ================= АДМІН-ПАНЕЛЬ (РІВЕНЬ 4) =================
     function renderAdmin() {
       const tbody = document.getElementById('admin-users-tbody');
       tbody.innerHTML = state.users.map(u => {
@@ -2202,30 +2709,31 @@
         return `
           <tr>
             <td>
-              <div style="font-family:var(--font-mono); color:var(--gold); font-weight:600;">${u.id}</div>
+              <div style="font-family:var(--font-mono); color:var(--gold); font-weight:600; font-size:0.75rem;">${u.id}</div>
               <div style="font-size:0.84rem; color:#fff;">${u.callsign}</div>
             </td>
             <td>
-              <select class="select-tactical" style="padding:5px 8px; font-size:0.78rem; min-width:145px;" onchange="changeUserRank('${u.id}', this.value)">
+              <select class="select-tactical" style="padding:5px 8px; font-size:0.78rem; min-width:145px;" onchange="changeUserRank('${encodeURIComponent(u.id)}', this.value)">
                 ${rankOptions}
               </select>
             </td>
             <td>
               <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:4px;">Поточна: <strong style="color:#fff;">${u.position || 'Не призначено'}</strong></div>
               <div class="assign-box">
-                <input class="input-tactical" id="pos-input-${u.id}" placeholder="Назва посади..." style="padding:5px 8px; font-size:0.76rem;" />
-                <button type="button" class="btn-tactical btn-gold btn-sm" style="padding:5px 9px; font-size:0.72rem;" onclick="assignPosition('${u.id}')">Призначити</button>
+                <input class="input-tactical" id="pos-input-${encodeURIComponent(u.id)}" placeholder="Назва посади..." style="padding:5px 8px; font-size:0.76rem;" />
+                <button type="button" class="btn-tactical btn-gold btn-sm" style="padding:5px 9px; font-size:0.72rem;" onclick="assignPosition('${encodeURIComponent(u.id)}')">Призначити</button>
               </div>
             </td>
             <td>
-              <select class="select-tactical" style="padding:5px 8px; font-size:0.76rem;" onchange="changeUserRole('${u.id}', this.value)" ${u.id === currentUser.id ? 'disabled' : ''}>
+              <select class="select-tactical" style="padding:5px 8px; font-size:0.76rem;" onchange="changeUserRole('${encodeURIComponent(u.id)}', this.value)" ${u.id === currentUser.id ? 'disabled' : ''}>
                 <option value="1" ${u.role === 1 ? 'selected' : ''}>Рівень 1</option>
                 <option value="2" ${u.role === 2 ? 'selected' : ''}>Рівень 2</option>
                 <option value="3" ${u.role === 3 ? 'selected' : ''}>Рівень 3</option>
+                <option value="4" ${u.role === 4 ? 'selected' : ''}>Рівень 4</option>
               </select>
             </td>
             <td>
-              <button class="btn-tactical btn-outline btn-sm" onclick="openDossierModal('${u.id}')">
+              <button class="btn-tactical btn-outline btn-sm" onclick="openDossierModal('${encodeURIComponent(u.id)}')">
                 ${u.dossierLocked ? 'Відкрити' : 'Порожнє'}
               </button>
             </td>
@@ -2233,29 +2741,33 @@
             <td>
               ${u.id !== currentUser.id ? `
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button class="btn-tactical btn-outline btn-sm" onclick="toggleUserActive('${u.id}')">${u.active ? 'Забрати доступ' : 'Відновити'}</button>
-                  <button class="btn-tactical btn-danger btn-sm" onclick="deleteUser('${u.id}')">Видалити</button>
+                  <button class="btn-tactical btn-outline btn-sm" onclick="toggleUserActive('${encodeURIComponent(u.id)}')">${u.active ? 'Забрати доступ' : 'Відновити'}</button>
+                  <button class="btn-tactical btn-danger btn-sm" onclick="deleteUser('${encodeURIComponent(u.id)}')">Видалити</button>
                 </div>
               ` : '<span style="font-size:0.75rem; color:var(--text-dim);">Поточний</span>'}
             </td>
           </tr>
         `;
       }).join('');
+
+      renderTransfers();
     }
 
-    function changeUserRank(id, newRank) {
+    function changeUserRank(encodedId, newRank) {
+      const id = decodeURIComponent(encodedId);
       const u = state.users.find(x => x.id === id);
       if (!u) return;
       u.rank = newRank;
-      addAudit(`${currentUser.callsign} встановив звання «${newRank}» для ${u.callsign} (${u.id}).`);
+      addAudit(`${currentUser.callsign} встановив звання «${newRank}» для ${u.callsign}.`);
       saveState();
       renderAudit();
       showToast(`Звання ${u.callsign} оновлено: ${newRank}.`);
     }
 
-    function assignPosition(id) {
+    function assignPosition(encodedId) {
+      const id = decodeURIComponent(encodedId);
       const u = state.users.find(x => x.id === id);
-      const input = document.getElementById(`pos-input-${id}`);
+      const input = document.getElementById(`pos-input-${encodedId}`);
       if (!u || !input) return;
       const newPos = input.value.trim();
       if (!newPos) {
@@ -2265,7 +2777,7 @@
 
       u.position = newPos;
       const rankLabel = u.rank ? `${u.rank} ` : '';
-      const targetName = `${rankLabel}${u.callsign} (${u.id})`;
+      const targetName = `${rankLabel}${u.callsign}`;
 
       publishAutoNews(
         `Кадрове призначення: ${u.callsign}`,
@@ -2279,12 +2791,13 @@
       showToast(`Призначено на посаду «${newPos}» — новину опубліковано.`);
     }
 
-    function openDossierModal(userId) {
+    function openDossierModal(encodedId) {
+      const userId = decodeURIComponent(encodedId);
       const u = state.users.find(x => x.id === userId);
       if (!u) return;
       const d = u.dossier || {};
-      document.getElementById('modal-dossier-title').textContent = `Особова справа: ${u.callsign} (${u.id})`;
-      document.getElementById('modal-dossier-sub').textContent = `ЗВАННЯ: ${(u.rank || '—').toUpperCase()} • ПОСАДА: ${u.position || '—'}`;
+      document.getElementById('modal-dossier-title').textContent = `Особова справа: ${u.callsign}`;
+      document.getElementById('modal-dossier-sub').textContent = `ЖЕТОН: ${u.id} • ЗВАННЯ: ${(u.rank || '—').toUpperCase()} • ПОСАДА: ${u.position || '—'}`;
 
       const vehiclesHtml = (d.vehicles && d.vehicles.length)
         ? d.vehicles.map(v => `<div style="font-family:var(--font-mono); font-size:0.8rem; margin-top:4px;">• ${v.model || 'ТЗ'} | д/н: <strong>${v.plate || '—'}</strong> | техпаспорт: ${v.techpass || '—'}</div>`).join('')
@@ -2307,14 +2820,15 @@
           <label class="field-label" style="color:var(--gold);">Службова відмітка керівництва</label>
           <div style="display:flex; gap:8px; margin-top:6px;">
             <input class="input-tactical" id="modal-cmd-note" value="${u.commanderNote || ''}" placeholder="Напр.: Допуск до спецоперацій категорії А" />
-            <button type="button" class="btn-tactical btn-gold btn-sm" onclick="saveCommanderNote('${u.id}')">Зберегти</button>
+            <button type="button" class="btn-tactical btn-gold btn-sm" onclick="saveCommanderNote('${encodedId}')">Зберегти</button>
           </div>
         </div>
       `;
       document.getElementById('dossier-modal').classList.add('open');
     }
 
-    function saveCommanderNote(userId) {
+    function saveCommanderNote(encodedId) {
+      const userId = decodeURIComponent(encodedId);
       const u = state.users.find(x => x.id === userId);
       if (!u) return;
       u.commanderNote = document.getElementById('modal-cmd-note').value.trim();
@@ -2330,13 +2844,14 @@
 
     document.getElementById('create-user-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!hasFullAdminRights(currentUser)) return;
       const id = document.getElementById('u-id').value.trim().toUpperCase();
       const callsign = document.getElementById('u-callsign').value.trim().toUpperCase();
       const pass = document.getElementById('u-pass').value.trim();
       const role = Number(document.getElementById('u-role').value);
 
       if (state.users.some(u => u.id === id)) {
-        showToast('Помилка: такий номер жетона вже існує.');
+        showToast('Помилка: такий жетон/логін вже існує.');
         return;
       }
 
@@ -2345,15 +2860,17 @@
         role, active: true, dossierLocked: false, commanderNote: '',
         dossier: { fullname: '', callsign, discord: '', spec: '', phone: '', card: '', address: '', marital: 'single', spouse: '', vehicles: [], bio: '' }
       });
-      addAudit(`${currentUser.callsign} видав доступ новому співробітнику: ${id} (${callsign}).`);
+      addAudit(`${currentUser.callsign} видав доступ новому співробітнику: ${callsign} (Рівень ${role}).`);
       saveState();
       e.target.reset();
       toggleBox('new-user-box');
       renderAll();
-      showToast(`Створено доступ для ${id} (${callsign}).`);
+      showToast(`Створено доступ для ${callsign}.`);
     });
 
-    function changeUserRole(id, newRole) {
+    function changeUserRole(encodedId, newRole) {
+      if (!hasFullAdminRights(currentUser)) return;
+      const id = decodeURIComponent(encodedId);
       const u = state.users.find(x => x.id === id);
       if (u) {
         u.role = Number(newRole);
@@ -2364,7 +2881,9 @@
       }
     }
 
-    function toggleUserActive(id) {
+    function toggleUserActive(encodedId) {
+      if (!hasFullAdminRights(currentUser)) return;
+      const id = decodeURIComponent(encodedId);
       const u = state.users.find(x => x.id === id);
       if (u) {
         u.active = !u.active;
@@ -2376,14 +2895,16 @@
       }
     }
 
-    function deleteUser(id) {
+    function deleteUser(encodedId) {
+      if (!hasFullAdminRights(currentUser)) return;
+      const id = decodeURIComponent(encodedId);
       const u = state.users.find(x => x.id === id);
       state.users = state.users.filter(x => x.id !== id);
       addAudit(`${currentUser.callsign} видалив акаунт ${u ? u.callsign : id}.`);
       saveState();
       renderAdmin();
       renderAll();
-      showToast(`Обліковий запис ${id} видалено з бази.`);
+      showToast(`Обліковий запис видалено з бази.`);
     }
   </script>
 </body>
