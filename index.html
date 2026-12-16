@@ -1468,9 +1468,13 @@
     }
 
     function updateClock() {
-      const now = new Date();
-      document.getElementById('live-clock').textContent = now.toTimeString().split(' ')[0];
-    }
+  const now = new Date();
+  const clockEl = document.getElementById('live-clock');
+  if (clockEl) {
+    clockEl.textContent = now.toTimeString().split(' ')[0];
+  }
+}
+
     setInterval(updateClock, 1000);
     updateClock();
     syncFromCloud(false);
