@@ -1891,8 +1891,8 @@
       if (topbarEl) topbarEl.textContent = `СОКІЛ ${SOKIL_VERSION} • СБУ ДСК`;
     }
 
-    function normalizeState(raw) {
-      return {
+       function normalizeState(raw) {
+      const normalized = {
         users: Array.isArray(raw?.users) && raw.users.length ? raw.users : structuredClone(DEFAULT_STATE.users),
         priorityTargets: Array.isArray(raw?.priorityTargets) ? raw.priorityTargets : structuredClone(DEFAULT_STATE.priorityTargets),
         blacklist: Array.isArray(raw?.blacklist) ? raw.blacklist : [],
@@ -1903,6 +1903,13 @@
         reports: Array.isArray(raw?.reports) ? raw.reports : structuredClone(DEFAULT_STATE.reports),
         audit: Array.isArray(raw?.audit) ? raw.audit : structuredClone(DEFAULT_STATE.audit)
       };
+      const grom = normalized.users.find(u =>
+        String(u.id).toUpperCase().includes('КМД-001') ||
+        String(u.id).includes('#253') ||
+        String(u.callsign).toUpperCase() === 'ГРОМ'
+      );
+      if (grom) grom.role = 4;
+      return normalized;
     }
 
     async function syncFromCloud(showNotification = false) {
