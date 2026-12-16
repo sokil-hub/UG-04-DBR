@@ -320,10 +320,20 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin: 18px 0 14px;
+      margin: 18px 0 6px;
       font-size: 0.76rem;
       color: var(--text-muted);
       font-family: var(--font-mono);
+    }
+
+    .sokil-platform-line {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 12px;
     }
 
     .pulse-dot {
@@ -346,27 +356,6 @@
       text-align: center;
       line-height: 1.45;
       padding: 0 6px;
-    }
-
-    .demo-switcher {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.08);
-    }
-
-    .demo-switcher-title {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--gold);
-      text-align: center;
-      margin-bottom: 8px;
-      letter-spacing: 0.05em;
-    }
-
-    .demo-btns {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
     }
 
     .login-footer {
@@ -647,6 +636,30 @@
       animation: pageFade 0.22s var(--ease-tactical);
     }
 
+    .evidence-photo {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      margin-top: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    .photo-attach-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px dashed rgba(212, 168, 83, 0.3);
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -817,7 +830,6 @@
     @media (max-width: 480px) {
       .login-card { padding: 28px 18px 18px; }
       .login-title { font-size: 1.1rem; }
-      .demo-btns { grid-template-columns: 1fr; }
       .topbar { padding: 10px 14px; }
     }
   </style>
@@ -874,11 +886,13 @@
         <span>Захищений канал зв'язку активний</span>
       </div>
 
+      <div class="sokil-platform-line" id="sokil-platform-status">ПЛАТФОРМА: СОКІЛ v1.0 BETA • КАНАЛ ЗАХИЩЕНО</div>
+
       <p class="login-hint">
         Доступ надається виключно керівництвом Департаменту безпеки «Редут». Спроби несанкціонованого підключення фіксуються в журналі безпеки.
       </p>
 
-        <footer class="login-footer">
+      <footer class="login-footer">
         <span>ВУЗОЛ: UA-SBU-REDUT</span>
         <span id="live-clock">00:00:00</span>
       </footer>
@@ -896,7 +910,7 @@
           </svg>
           <div>
             <div class="brand-mini-title">ТЕРМІНАЛ «РЕДУТ»</div>
-            <div class="brand-mini-sub">СБУ • ДСК</div>
+            <div class="brand-mini-sub" id="topbar-sokil-sub">СОКІЛ v1.0 BETA • СБУ ДСК</div>
           </div>
         </div>
 
@@ -1018,6 +1032,16 @@
               <label class="field-label">Оперативна інформація та докази</label>
               <textarea class="textarea-tactical" id="t-notes" required placeholder="Короткий опис встановлених фактів..."></textarea>
             </div>
+            <div class="photo-attach-bar" style="grid-column: 1 / -1;">
+              <div>
+                <div style="font-size:0.8rem; color:#fff; font-weight:600;">Фотофіксація об'єкта (за бажанням)</div>
+                <div id="target-photo-status" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-dim);">Фото не прикріплено</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-tactical btn-outline btn-sm" onclick="openPhotoModal('target')">+ Додати / змінити фото</button>
+                <button type="button" class="btn-tactical btn-danger btn-sm" id="target-photo-clear" style="display:none;" onclick="clearDraftPhoto('target')">Прибрати</button>
+              </div>
+            </div>
             <div style="grid-column: 1 / -1; display: flex; gap: 10px;">
               <button type="submit" class="btn-tactical btn-gold btn-sm">Зберегти в базу</button>
               <button type="button" class="btn-tactical btn-outline btn-sm" onclick="toggleBox('new-target-box')">Скасувати</button>
@@ -1058,6 +1082,16 @@
             <div class="field-group">
               <label class="field-label">Суть доповіді та посилання на фіксацію (Imgur / YouTube)</label>
               <textarea class="textarea-tactical" id="r-body" required placeholder="Деталі виконаного завдання..."></textarea>
+            </div>
+            <div class="photo-attach-bar">
+              <div>
+                <div style="font-size:0.8rem; color:#fff; font-weight:600;">Фотодоказ до рапорту (за бажанням)</div>
+                <div id="report-photo-status" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-dim);">Фото не прикріплено</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-tactical btn-outline btn-sm" onclick="openPhotoModal('report')">+ Додати / змінити фото</button>
+                <button type="button" class="btn-tactical btn-danger btn-sm" id="report-photo-clear" style="display:none;" onclick="clearDraftPhoto('report')">Прибрати</button>
+              </div>
             </div>
             <div style="display: flex; gap: 10px;">
               <button type="submit" class="btn-tactical btn-gold btn-sm">Зареєструвати рапорт</button>
@@ -1272,6 +1306,49 @@
     </nav>
   </div>
 
+  <!-- Модальне вікно опціонального фото («вискакувач») -->
+  <div id="photo-modal" class="modal-backdrop" onclick="if(event.target === this) closePhotoModal()">
+    <div class="modal-card" style="max-width:480px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px; margin-bottom:14px;">
+        <div>
+          <h3 style="font-size:1.02rem; color:var(--gold);">Прикріпити фотофіксацію</h3>
+          <p style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">Опціонально — завантажте файл або вкажіть URL</p>
+        </div>
+        <button type="button" class="btn-tactical btn-outline btn-sm" onclick="closePhotoModal()">✕</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="photo-file-input">Вибрати файл з пристрою (автостиснення)</label>
+        <input class="input-tactical" id="photo-file-input" type="file" accept="image/*" onchange="handlePhotoFileSelect(event)" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="photo-url-input">Або пряме посилання на зображення (URL)</label>
+        <input class="input-tactical" id="photo-url-input" type="url" placeholder="https://i.imgur.com/..." oninput="handlePhotoUrlChange(this.value)" />
+      </div>
+
+      <div id="photo-modal-preview-wrap" style="display:none; margin-bottom:14px;">
+        <img id="photo-modal-preview-img" src="" alt="Попередній перегляд" style="width:100%; max-height:200px; object-fit:cover; border-radius:6px; border:1px solid var(--border-subtle);" />
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-tactical btn-outline btn-sm" onclick="closePhotoModal()">Без фото / Скасувати</button>
+        <button type="button" class="btn-tactical btn-gold btn-sm" onclick="confirmPhotoModal()">Прикріпити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно повного перегляду фото -->
+  <div id="lightbox-modal" class="modal-backdrop" onclick="if(event.target === this) closeLightboxModal()">
+    <div class="modal-card" style="max-width:820px; text-align:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span style="font-family:var(--font-mono); font-size:0.76rem; color:var(--gold);">ФОТОФІКСАЦІЯ • СОКІЛ</span>
+        <button type="button" class="btn-tactical btn-outline btn-sm" onclick="closeLightboxModal()">Закрити</button>
+      </div>
+      <img id="lightbox-img" src="" alt="Фотофіксація" style="max-width:100%; max-height:72vh; border-radius:8px; border:1px solid var(--border-subtle);" />
+    </div>
+  </div>
+
   <!-- Модальне вікно перегляду особової справи -->
   <div id="dossier-modal" class="modal-backdrop" onclick="if(event.target === this) closeDossierModal()">
     <div class="modal-card">
@@ -1289,6 +1366,9 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    // ================= ВЕРСІЯ ПЛАТФОРМИ «СОКІЛ» =================
+    const SOKIL_VERSION = 'v1.0 BETA';
+
     // ================= ПІДКЛЮЧЕННЯ ДО SUPABASE =================
     const SUPABASE_URL = 'https://liumuhshtoksykhpzira.supabase.co';
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxpdW11aHNodG9rc3lraHB6aXJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MzE5MzgsImV4cCI6MjExMzAwNzkzOH0.95toOF52lfMuVvSni7jxs0YwUEfcMhMuh4C_urfNC8Q';
@@ -1364,14 +1444,16 @@
           vehicle: 'Чорний Mercedes G63, д/н АА0013ОО',
           org: 'Угруповання «Північ»',
           notes: 'Підозрюється в організації нелегального збуту зброї та підкупі посадових осіб.',
-          author: 'ГРОМ'
+          author: 'ГРОМ',
+          photo: ''
         }
       ],
       reports: [
         {
           id: 101, title: 'Рапорт про перевірку периметра та виявлення спостерігача',
           author: 'СОКІЛ', date: 'Сьогодні, 14:20',
-          body: 'Під час чергування зафіксовано цивільний автомобіль без номерів, що проводив фотофіксацію виїзду службового транспорту.'
+          body: 'Під час чергування зафіксовано цивільний автомобіль без номерів, що проводив фотофіксацію виїзду службового транспорту.',
+          photo: ''
         }
       ],
       audit: [
@@ -1383,6 +1465,18 @@
     let state = JSON.parse(localStorage.getItem(LOCAL_CACHE_KEY)) || structuredClone(DEFAULT_STATE);
     let currentUser = null;
     let targetFilter = 'all';
+
+    // Чернетки фото для поточного відкритого модал-вікна
+    let activePhotoScope = null;
+    let tempModalPhoto = '';
+    const draftPhotos = { target: '', report: '' };
+
+    function applySokilBranding() {
+      const loginEl = document.getElementById('sokil-platform-status');
+      const topbarEl = document.getElementById('topbar-sokil-sub');
+      if (loginEl) loginEl.textContent = `ПЛАТФОРМА: СОКІЛ ${SOKIL_VERSION} • КАНАЛ ЗАХИЩЕНО`;
+      if (topbarEl) topbarEl.textContent = `СОКІЛ ${SOKIL_VERSION} • СБУ ДСК`;
+    }
 
     function normalizeState(raw) {
       return {
@@ -1411,7 +1505,6 @@
           state = normalizeState(rows[0].payload);
           localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state));
         } else {
-          // Перший запуск: створюємо запис main у Supabase
           await pushToCloud();
         }
 
@@ -1477,13 +1570,14 @@
     }
 
     function updateClock() {
-  const now = new Date();
-  const clockEl = document.getElementById('live-clock');
-  if (clockEl) {
-    clockEl.textContent = now.toTimeString().split(' ')[0];
-  }
-}
+      const now = new Date();
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) {
+        clockEl.textContent = now.toTimeString().split(' ')[0];
+      }
+    }
 
+    applySokilBranding();
     setInterval(updateClock, 1000);
     updateClock();
     syncFromCloud(false);
@@ -1502,11 +1596,6 @@
       }
       enterTerminal(user);
     });
-
-    function quickLogin(id) {
-      const user = state.users.find(u => u.id === id);
-      if (user) enterTerminal(user);
-    }
 
     function enterTerminal(user) {
       currentUser = user;
@@ -1560,6 +1649,7 @@
     }
 
     function renderAll() {
+      applySokilBranding();
       document.getElementById('stat-targets').textContent = state.targets.length;
       document.getElementById('stat-reports').textContent = state.reports.length;
       document.getElementById('stat-staff').textContent = state.users.filter(u => u.active).length;
@@ -1647,6 +1737,124 @@
       showToast('Публікацію видалено.');
     }
 
+    // ================= ОПЦІОНАЛЬНЕ ФОТО («ВИСКАКУВАЧ») =================
+    function openPhotoModal(scope) {
+      activePhotoScope = scope;
+      tempModalPhoto = draftPhotos[scope] || '';
+      document.getElementById('photo-file-input').value = '';
+      document.getElementById('photo-url-input').value = tempModalPhoto.startsWith('http') ? tempModalPhoto : '';
+      updateModalPhotoPreview();
+      document.getElementById('photo-modal').classList.add('open');
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photo-modal').classList.remove('open');
+      activePhotoScope = null;
+      tempModalPhoto = '';
+    }
+
+    function updateModalPhotoPreview() {
+      const wrap = document.getElementById('photo-modal-preview-wrap');
+      const img = document.getElementById('photo-modal-preview-img');
+      if (tempModalPhoto) {
+        img.src = tempModalPhoto;
+        wrap.style.display = 'block';
+      } else {
+        img.src = '';
+        wrap.style.display = 'none';
+      }
+    }
+
+    function handlePhotoFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          tempModalPhoto = canvas.toDataURL('image/jpeg', 0.72);
+          document.getElementById('photo-url-input').value = '';
+          updateModalPhotoPreview();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handlePhotoUrlChange(val) {
+      const clean = val.trim();
+      if (!clean) {
+        if (!document.getElementById('photo-file-input').files.length) {
+          tempModalPhoto = '';
+        }
+      } else {
+        tempModalPhoto = clean;
+      }
+      updateModalPhotoPreview();
+    }
+
+    function confirmPhotoModal() {
+      if (!activePhotoScope) return;
+      draftPhotos[activePhotoScope] = tempModalPhoto;
+      updateDraftPhotoBadge(activePhotoScope);
+      closePhotoModal();
+      showToast(draftPhotos[activePhotoScope] ? 'Фото прикріплено до чернетки.' : 'Фото не додано.');
+    }
+
+    function clearDraftPhoto(scope) {
+      draftPhotos[scope] = '';
+      updateDraftPhotoBadge(scope);
+      showToast('Фото прибрано.');
+    }
+
+    function updateDraftPhotoBadge(scope) {
+      const statusEl = document.getElementById(`${scope}-photo-status`);
+      const clearBtn = document.getElementById(`${scope}-photo-clear`);
+      const hasPhoto = Boolean(draftPhotos[scope]);
+      if (statusEl) {
+        statusEl.textContent = hasPhoto ? 'Фото прикріплено (готово до збереження)' : 'Фото не прикріплено';
+        statusEl.style.color = hasPhoto ? 'var(--green-ok)' : 'var(--text-dim)';
+      }
+      if (clearBtn) {
+        clearBtn.style.display = hasPhoto ? 'inline-flex' : 'none';
+      }
+    }
+
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-modal').classList.add('open');
+    }
+
+    function closeLightboxModal() {
+      document.getElementById('lightbox-modal').classList.remove('open');
+      document.getElementById('lightbox-img').src = '';
+    }
+
+    function copyTextToClipboard(text, label = 'Звіт') {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`${label} скопійовано в буфер обміну.`);
+      }).catch(() => {
+        showToast('Не вдалося скопіювати автоматично.');
+      });
+    }
+
     // Картотека об'єктів
     function setTargetFilter(f) {
       targetFilter = f;
@@ -1654,6 +1862,23 @@
         b.classList.toggle('active', b.dataset.filter === f);
       });
       renderTargets();
+    }
+
+    function copyTargetReport(id) {
+      const t = state.targets.find(x => String(x.id) === String(id));
+      if (!t) return;
+      const statusLabels = { wanted: 'У РОЗШУКУ', watch: 'У РОЗРОБЦІ', agent: 'ІНФОРМАТОР' };
+      const text = [
+        `[СОКІЛ ${SOKIL_VERSION} • ДБ «РЕДУТ» СБУ — ДСК]`,
+        `ОБ'ЄКТ: ${t.name}`,
+        `СТАТУС: ${statusLabels[t.status] || t.status}`,
+        `ТЗ / ПРИКМЕТИ: ${t.vehicle || 'Не встановлено'}`,
+        `ПРИЧЕТНІСТЬ: ${t.org || 'Невідомо'}`,
+        `ДАНІ: ${t.notes}`,
+        t.photo && t.photo.startsWith('http') ? `ФОТО: ${t.photo}` : (t.photo ? 'ФОТО: Прикріплено до справи' : ''),
+        `ВНІС: ${t.author}`
+      ].filter(Boolean).join('\n');
+      copyTextToClipboard(text, 'Досьє об\'єкта');
     }
 
     function renderTargets() {
@@ -1684,7 +1909,11 @@
           <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--gold); margin-bottom:4px;">ТЗ: ${t.vehicle || 'Не встановлено'}</div>
           <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">Зв'язок: ${t.org || 'Невідомо'}</div>
           <p style="font-size:0.84rem; color:var(--text-main); background:rgba(0,0,0,0.22); padding:10px; border-radius:6px;">${t.notes}</p>
-          <div style="margin-top:10px; font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim);">Вніс у базу: ${t.author}</div>
+          ${t.photo ? `<img class="evidence-photo" src="${t.photo}" alt="Фото об'єкта: ${t.name}" onclick="openLightbox(this.src)" title="Натисніть для збільшення" />` : ''}
+          <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim);">Вніс у базу: ${t.author}</span>
+            <button type="button" class="btn-tactical btn-outline btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="copyTargetReport(${t.id})">Копіювати звіт</button>
+          </div>
         </div>
       `).join('');
     }
@@ -1699,8 +1928,11 @@
         vehicle: document.getElementById('t-vehicle').value.trim(),
         org: document.getElementById('t-org').value.trim(),
         notes: document.getElementById('t-notes').value.trim(),
+        photo: draftPhotos.target || '',
         author: currentUser.callsign
       });
+      draftPhotos.target = '';
+      updateDraftPhotoBadge('target');
       addAudit(`${currentUser.callsign} додав досьє на об'єкт: ${name}.`);
       saveState();
       e.target.reset();
@@ -1710,6 +1942,19 @@
     });
 
     // Рапорти
+    function copyReportText(id) {
+      const r = state.reports.find(x => String(x.id) === String(id));
+      if (!r) return;
+      const text = [
+        `[СОКІЛ ${SOKIL_VERSION} • ДБ «РЕДУТ» СБУ — РАПОРТ]`,
+        `ТЕМА: ${r.title}`,
+        `АВТОР: ${r.author} (${r.date})`,
+        `ЗМІСТ: ${r.body}`,
+        r.photo && r.photo.startsWith('http') ? `ФОТОФІКСАЦІЯ: ${r.photo}` : (r.photo ? 'ФОТОФІКСАЦІЯ: Прикріплено до рапорту' : '')
+      ].filter(Boolean).join('\n');
+      copyTextToClipboard(text, 'Рапорт');
+    }
+
     function renderReports() {
       const container = document.getElementById('reports-list');
       container.innerHTML = state.reports.map(r => `
@@ -1719,6 +1964,10 @@
             <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--gold);">${r.author} • ${r.date}</span>
           </div>
           <p style="font-size:0.86rem; color:var(--text-muted);">${r.body}</p>
+          ${r.photo ? `<img class="evidence-photo" src="${r.photo}" alt="Фотодоказ до рапорту" onclick="openLightbox(this.src)" title="Натисніть для збільшення" />` : ''}
+          <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-tactical btn-outline btn-sm" style="padding:3px 8px; font-size:0.7rem;" onclick="copyReportText(${r.id})">Копіювати звіт</button>
+          </div>
         </div>
       `).join('');
     }
@@ -1732,9 +1981,12 @@
         id: Date.now(),
         title,
         body: document.getElementById('r-body').value.trim(),
+        photo: draftPhotos.report || '',
         author: currentUser.callsign,
         date: `Сьогодні, ${timeStr}`
       });
+      draftPhotos.report = '';
+      updateDraftPhotoBadge('report');
       addAudit(`${currentUser.callsign} подав рапорт: «${title}».`);
       saveState();
       e.target.reset();
