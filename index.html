@@ -413,7 +413,7 @@
     }
 
     .topbar-inner {
-      max-width: 1380px;
+      max-width: 1420px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -495,7 +495,7 @@
     .role-1 { background: rgba(139, 150, 166, 0.15); color: var(--text-muted); border: 1px solid rgba(139, 150, 166, 0.3); }
 
     .main-container {
-      max-width: 1380px;
+      max-width: 1420px;
       margin: 0 auto;
       padding: 24px 18px;
     }
@@ -1113,7 +1113,7 @@
       width: 96px;
     }
 
-    @media (max-width: 1120px) {
+    @media (max-width: 1180px) {
       .desktop-nav { display: none; }
       .mobile-bottom-nav { display: flex; }
       .grid-3 { grid-template-columns: 1fr; }
@@ -1243,24 +1243,6 @@
         </div>
       </div>
     </header>
-    
-      <!-- О/С ПІДРОЗДІЛУ -->
-      <section id="tab-personnel" class="section-page">
-        <div class="page-header">
-          <div>
-            <h2 class="page-title">Особовий склад ДБ «Редут» (О/С)</h2>
-            <p class="page-desc">Керівний склад департаменту та розподіл особового складу по відділах і управліннях</p>
-          </div>
-          <span class="tag-status st-agent">СТРУКТУРА ПІДРОЗДІЛУ</span>
-        </div>
-
-        <div class="card-tactical" style="margin-bottom: 18px; border-color: var(--border-strong);">
-          <h3 style="font-size: 1rem; color: var(--gold); margin-bottom: 12px;">Керівний склад (КМД)</h3>
-          <div class="grid-2" id="personnel-command-list"></div>
-        </div>
-
-        <div class="grid-2" id="personnel-departments-grid"></div>
-      </section>
 
     <div class="main-container">
       <!-- 1. ЗВЕДЕННЯ, НОВИНИ ТА АУДИТ -->
@@ -1521,7 +1503,8 @@
             <div class="field-group">
               <label class="field-label">Розділ довідника</label>
               <select class="select-tactical" id="g-category">
-                <option value="codes">Коди станів та тен-коди</option>
+                <option value="codes">Коди станів (Код 1–6)</option>
+                <option value="tencodes">Тен-коди зв'язку (10-4..10-34)</option>
                 <option value="patrol">Коди орієнтування / патрулювання (10-1..10-3)</option>
                 <option value="guard">Коди охорони (20-1..20-3)</option>
                 <option value="law">Закон — Розділ XIII (ст. 82–96)</option>
@@ -1557,7 +1540,6 @@
           <input class="input-tactical" id="guide-search" type="text" placeholder="Пошук по кодах, статтях, пунктах..." style="max-width: 320px;" oninput="renderGuide()" />
         </div>
 
-        <!-- Вкладка 1: Коди і тен-коди -->
         <div id="gsub-codes" class="guide-subpanel">
           <div class="grid-2" style="margin-bottom:16px;">
             <div class="card-tactical">
@@ -1584,7 +1566,6 @@
           </div>
         </div>
 
-        <!-- Вкладка 2: Символіка, жетони, форма та графік роботи -->
         <div id="gsub-symbols" class="guide-subpanel" style="display:none;">
           <div class="card-tactical" style="margin-bottom:16px; border-color:var(--border-strong); text-align:center;">
             <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">Офіційний девіз Департаменту безпеки «Редут» (ст. 93.3)</div>
@@ -1649,7 +1630,6 @@
           </div>
         </div>
 
-        <!-- Вкладка 3: Закон — Розділ XIII (ст. 82–96) -->
         <div id="gsub-law" class="guide-subpanel" style="display:none;">
           <div class="card-tactical">
             <h3 style="font-size:1rem; color:var(--gold); margin-bottom:4px;">Розділ XIII. Департамент безпеки «Редут»</h3>
@@ -1658,7 +1638,6 @@
           </div>
         </div>
 
-        <!-- Вкладка 4: Статут СБУ (Глави 1–7) -->
         <div id="gsub-statute" class="guide-subpanel" style="display:none;">
           <div class="card-tactical">
             <h3 style="font-size:1rem; color:var(--gold); margin-bottom:4px;">Статут Служби безпеки України</h3>
@@ -1668,7 +1647,25 @@
         </div>
       </section>
 
-      <!-- 6. ЧОРНИЙ СПИСОК ПІДРОЗДІЛУ (ВИДИМИЙ ВСІМ) -->
+      <!-- 6. О/С ПІДРОЗДІЛУ -->
+      <section id="tab-personnel" class="section-page">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Особовий склад ДБ «Редут» (О/С)</h2>
+            <p class="page-desc">Керівний склад департаменту та розподіл особового складу по відділах і управліннях</p>
+          </div>
+          <span class="tag-status st-agent">СТРУКТУРА ПІДРОЗДІЛУ</span>
+        </div>
+
+        <div class="card-tactical" style="margin-bottom: 18px; border-color: var(--border-strong);">
+          <h3 style="font-size: 1rem; color: var(--gold); margin-bottom: 12px;">Керівний склад (КМД)</h3>
+          <div class="grid-2" id="personnel-command-list"></div>
+        </div>
+
+        <div class="grid-2" id="personnel-departments-grid"></div>
+      </section>
+
+      <!-- 7. ЧОРНИЙ СПИСОК ПІДРОЗДІЛУ -->
       <section id="tab-blacklist" class="section-page">
         <div class="page-header">
           <div>
@@ -1705,7 +1702,7 @@
         <div class="grid-2" id="blacklist-list"></div>
       </section>
 
-      <!-- 7. ОСОБОВА СПРАВА -->
+      <!-- 8. ОСОБОВА СПРАВА -->
       <section id="tab-dossier" class="section-page">
         <div class="page-header">
           <div>
@@ -1787,7 +1784,7 @@
         </div>
       </section>
 
-      <!-- 8. РЕКРУТИНГ ДЛЯ НАЧАЛЬНИКА (РІВЕНЬ 4) -->
+      <!-- 9. РЕКРУТИНГ ДЛЯ НАЧАЛЬНИКА (РІВЕНЬ 4) -->
       <section id="tab-recruitment" class="section-page">
         <div class="page-header">
           <div>
@@ -1800,12 +1797,12 @@
         <div id="recruitment-list" style="display:flex; flex-direction:column; gap:12px;"></div>
       </section>
 
-      <!-- 9. ПАНЕЛЬ КЕРУВАННЯ ДОСТУПОМ ТА КАДРАМИ (РІВЕНЬ 4) -->
+      <!-- 10. ПАНЕЛЬ КЕРУВАННЯ ДОСТУПОМ ТА КАДРАМИ (РІВЕНЬ 4) -->
       <section id="tab-admin" class="section-page">
         <div class="page-header">
           <div>
             <h2 class="page-title">Керування доступом та кадрами</h2>
-            <p class="page-desc">Видача жетонів, рівні допуску 1–4, присвоєння звань та призначення на посади з автопостом</p>
+            <p class="page-desc">Видача жетонів, редагування акаунтів, відділи, рівні допуску 1–4, звання та призначення на посади</p>
           </div>
           <button class="btn-tactical btn-gold btn-sm" onclick="toggleBox('new-user-box')">+ Видати новий доступ</button>
         </div>
@@ -1818,14 +1815,22 @@
               <input class="input-tactical" id="u-id" required placeholder="[ДБР | ВЕКТОР | УОР-012 | #301]" />
             </div>
             <div class="field-group" style="margin-bottom: 0;">
-              <label class="field-label">Позивний</label>
-              <input class="input-tactical" id="u-callsign" required placeholder="Беркут" />
+              <label class="field-label">Позивний та відділ</label>
+              <div style="display: flex; gap: 8px;">
+                <input class="input-tactical" id="u-callsign" required placeholder="Беркут" />
+                <select class="select-tactical" id="u-dept" style="width: 150px;">
+                  <option value="КМД">КМД</option>
+                  <option value="УОР «ВЕКТОР»" selected>ВЕКТОР</option>
+                  <option value="УАД «КОНТУР»">КОНТУР</option>
+                  <option value="СНК / Резерв">СНК / Резерв</option>
+                </select>
+              </div>
             </div>
             <div class="field-group" style="margin-bottom: 0;">
               <label class="field-label">Пароль та рівень допуску</label>
               <div style="display: flex; gap: 8px;">
                 <input class="input-tactical" id="u-pass" required placeholder="Пароль" />
-                <select class="select-tactical" id="u-role" style="width: 128px;">
+                <select class="select-tactical" id="u-role" style="width: 120px;">
                   <option value="1">Рівень 1</option>
                   <option value="2">Рівень 2</option>
                   <option value="3">Рівень 3</option>
@@ -1845,7 +1850,7 @@
             <thead>
               <tr>
                 <th>Жетон / Позивний</th>
-                <th>Діюче звання</th>
+                <th>Відділ / Звання</th>
                 <th>Посада та призначення</th>
                 <th>Рівень доступу</th>
                 <th>Досьє</th>
@@ -1871,6 +1876,68 @@
       <button class="mob-nav-btn" data-tab="recruitment" id="nav-recruitment-mobile" onclick="switchTab('recruitment')"><span>Рекрут</span></button>
       <button class="mob-nav-btn" data-tab="admin" id="nav-admin-mobile" onclick="switchTab('admin')"><span>Доступи</span></button>
     </nav>
+  </div>
+
+  <!-- Модальне вікно редагування акаунта (Рівень 4) -->
+  <div id="edit-user-modal" class="modal-backdrop" onclick="if(event.target === this) closeEditUserModal()">
+    <div class="modal-card" style="max-width:560px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px; margin-bottom:14px;">
+        <div>
+          <h3 style="font-size:1.05rem; color:var(--gold);">Редагування акаунта</h3>
+          <p style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">Зміни застосовуються одразу без перевходу в систему</p>
+        </div>
+        <button type="button" class="btn-tactical btn-outline btn-sm" onclick="closeEditUserModal()">✕</button>
+      </div>
+
+      <form id="edit-user-form">
+        <input type="hidden" id="eu-original-id" />
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="eu-id">Логін / Номер жетона</label>
+            <input class="input-tactical" id="eu-id" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="eu-callsign">Позивний</label>
+            <input class="input-tactical" id="eu-callsign" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="eu-pass">Пароль / Код доступу</label>
+            <input class="input-tactical" id="eu-pass" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="eu-role">Рівень доступу</label>
+            <select class="select-tactical" id="eu-role">
+              <option value="1">Рівень 1</option>
+              <option value="2">Рівень 2</option>
+              <option value="3">Рівень 3</option>
+              <option value="4">Рівень 4</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="eu-dept">Відділ / Управління</label>
+            <select class="select-tactical" id="eu-dept">
+              <option value="КМД">КМД — Командування Департаменту</option>
+              <option value="УОР «ВЕКТОР»">УОР «ВЕКТОР»</option>
+              <option value="УАД «КОНТУР»">УАД «КОНТУР»</option>
+              <option value="СНК / Резерв">СНК / Резерв</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="eu-rank">Звання</label>
+            <select class="select-tactical" id="eu-rank"></select>
+          </div>
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label class="field-label" for="eu-position">Посада</label>
+            <input class="input-tactical" id="eu-position" />
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+          <button type="button" class="btn-tactical btn-outline btn-sm" onclick="closeEditUserModal()">Скасувати</button>
+          <button type="submit" class="btn-tactical btn-gold btn-sm">Зберегти зміни</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Модальне вікно рапорту на переведення до ДБ «Редут» -->
@@ -1977,7 +2044,7 @@
     </div>
   </div>
 
-  <!-- Модальне вікно опціонального фото («вискакувач») -->
+  <!-- Модальне вікно опціонального фото -->
   <div id="photo-modal" class="modal-backdrop" onclick="if(event.target === this) closePhotoModal()">
     <div class="modal-card" style="max-width:480px;">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px; margin-bottom:14px;">
@@ -2070,10 +2137,8 @@
     <audio id="sokil-audio" preload="metadata"></audio>
   </aside>
   <script>
-    // ================= ВЕРСІЯ ПЛАТФОРМИ «СОКІЛ» =================
     const SOKIL_VERSION = 'v1.2 BETA';
 
-    // ================= ПІДКЛЮЧЕННЯ ДО SUPABASE =================
     const SUPABASE_URL = 'https://liumuhshtoksykhpzira.supabase.co';
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxpdW11aHNodG9rc3lraHB6aXJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MzE5MzgsImV4cCI6MjExMzAwNzkzOH0.95toOF52lfMuVvSni7jxs0YwUEfcMhMuh4C_urfNC8Q';
     const LOCAL_CACHE_KEY = 'redut_terminal_cache_v1';
@@ -2126,7 +2191,6 @@
     }
 
     const DEFAULT_GUIDE = [
-      // Коди станів та шикування
       { id: 101, category: 'codes', title: 'Код 1', desc: 'Стабільний стан.' },
       { id: 102, category: 'codes', title: 'Код 2', desc: 'Підозрювана людина біля/на території СБУ.' },
       { id: 103, category: 'codes', title: 'Код 3', desc: 'Прибрати людину з території СБУ.' },
@@ -2134,24 +2198,20 @@
       { id: 105, category: 'codes', title: 'Код 5', desc: 'Загальне особового складу (потрібно зазначити місце шикування).' },
       { id: 106, category: 'codes', title: 'Код 6', desc: 'Шикування старшого особового складу.' },
 
-      // Тен-коди зв'язку
       { id: 201, category: 'tencodes', title: '10-4', desc: 'Прийнято.' },
       { id: 202, category: 'tencodes', title: '10-9', desc: 'Повторіть.' },
       { id: 203, category: 'tencodes', title: '10-10', desc: 'Заперечення / Немає можливості.' },
       { id: 204, category: 'tencodes', title: '10-20', desc: 'Ваше місцезнаходження.' },
       { id: 205, category: 'tencodes', title: '10-34', desc: 'Потрібна допомога.' },
 
-      // Коди для орієнтування / патрулювання
       { id: 301, category: 'patrol', title: '10-1', desc: 'Розпочали орієнтування.', example: '(10-1, склад: 1 КОД - 1 [00:20])' },
       { id: 302, category: 'patrol', title: '10-2', desc: 'Продовжую орієнтування.', example: '(10-2, склад: 1 | КОД - 1, [10:20])' },
       { id: 303, category: 'patrol', title: '10-3', desc: 'Закінчив орієнтування.', example: '(10-3, склад:1 | КОД - 1, [20:20])' },
 
-      // Коди для охорони
       { id: 401, category: 'guard', title: '20-1', desc: 'Початок охорони.', example: '(20-1, склад: 1: ІТТ / ГУСБ / Набір / ВЧ | Код - 1 [00:20])' },
       { id: 402, category: 'guard', title: '20-2', desc: 'Охорона продовжується.', example: '(20-2, склад: 1 ІТТ / ГУСБ / Набір / ВЧ| Код - 1 [00:20])' },
       { id: 403, category: 'guard', title: '20-3', desc: 'Завершення охорони.', example: '(20-3, склад: 1: ІТТ / ГУСБ / Набір / ВЧ | Код - 1 [00:20])' },
 
-      // Розділ XIII — Закон про ДБ «Редут» (ст. 82–96)
       { id: 501, category: 'law', title: 'Стаття 82', desc: 'Департамент безпеки «Редут» Служби безпеки України (далі — ДБ «Редут») є спеціалізованим оперативним підрозділом Служби безпеки України, який відповідно до законодавства України здійснює виявлення, оперативну розробку, документування, припинення та нейтралізацію діяльності організованих злочинних угруповань, злочинних організацій та інших осіб, діяльність яких становить загрозу державній безпеці України.' },
       { id: 502, category: 'law', title: 'Стаття 82.1', desc: 'ДБ «Редут» у своїй діяльності керується Конституцією України, законами України, внутрішніми нормативно-правовими актами Служби безпеки України та наказами Генерала СБУ.' },
       { id: 503, category: 'law', title: 'Стаття 82.2', desc: 'ДБ «Редут» здійснює діяльність на всій території України незалежно від територіальної підпорядкованості інших правоохоронних органів у межах своєї компетенції.' },
@@ -2182,10 +2242,9 @@
       { id: 528, category: 'law', title: 'Стаття 95', desc: 'Службові коди посад і формати жетону:\n95.1 Командування департаменту: Директор — 001; Заступник директора, керівник управління оперативної розробки ВЕКТОР — 002; Заступник директора, керівник управління агентурної діяльності КОНТУР — 003. Приклад: [ДБР | КМД | 001 | #253].\n95.2 Управління оперативної розробки ВЕКТОР: Старший оперативний офіцер — «УОР-011»; Оперативний офіцер — «УОР-012». Приклад: [ДБР | ВЕКТОР | УОР-011 |#253].\n95.3 Управління агентурної діяльності КОНТУР: Агент — «УАД-022»; Позаштатний агент — «УАД-033». Приклад: [ДБР | КОНТУР | УАД-022 | #253].' },
       { id: 529, category: 'law', title: 'Стаття 96', desc: 'Порядок присвоєння жетону, а також порядок виготовлення, видачі, обліку, заміни та вилучення службових жетонів визначаються Директором ДБ «Редут».\nВикористання службового жетона особами, які не є працівниками ДБ «Редут», його підроблення, передача іншим особам або використання не за призначенням забороняються та тягнуть за собою відповідальність, передбачену законодавством України.' },
 
-      // Статут Служби безпеки України (Глави 1–7)
       { id: 601, category: 'statute', title: 'Глава 1. Основні положення (1.1–1.13)', desc: '1.1 Заборонено порушувати законодавство України.\n1.2 Цього статуту повинен дотримуватися кожен працівник СБУ. Покарання: догана / звільнення / пониження / внесення в чорний список (ЧС).\n1.3 Незнання статуту не звільняє Вас від відповідальності.\n1.4 Всі накази і постанови, введені керівником СБУ є остаточними і не підлягають оскарженню.\n1.5 Заборонено переведення в іншу державну організацію, маючи на своєму рахунку дисциплінарні стягнення (догани).\n1.6 Користуватися рацією "Оголошення фракцій" дозволено зі звання строго з 4-го рангу (Старший сержант).\n1.7 За трудовим договором працівник повинен пропрацювати не менше 3-х днів в організації. Якщо він захоче покинути пост за власним бажанням, тим самим розірвавши трудовий договір, голова (на свій розсуд) може занести його в "Чорний список" організації.\n1.8 Працівник СБУ повинен вміти діяти самостійно і вміти приймати правильне рішення в нестандартних ситуаціях.\n1.9 Кожен працівник зобов\'язаний дотримуватися ділового стилю одягу.\n1.10 Лідеру / Заступнику Заборонено понижувати старший склад. Примітка: З узгодженням ГС/ЗГС Держ.\n1.11 Якщо працівник був звільнений за рішення суду, то він звільняється з причиною "Порушення статуту 1.11".\n1.12 Керівником/директором підрозділу може бути працівник досягнутий звання Полковника (11).\n1.13 Заступником керівника підрозділу може бути працівник досягнувший звання Підполковника (10) або Майора (9).' },
       { id: 602, category: 'statute', title: 'Глава 2. Дисципліна працівників (2.1–2.35)', desc: '2.1 Заборонено порушувати субординацію стосовно вищих за рангом (званням) працівників.\n2.2 Заборонено ігнорувати/не виконувати накази старших.\n2.3 Звернення до колег йде за формою "Звання, прізвище".\n2.4 Працівник повинен ввічливо звертатися до жителів міст/сіл.\n2.5 Заборонено брехати старшому складу.\n2.6 Заборонено вживати алкогольні напої в робочий час.\n2.7 Працівнику заборонено недбало ставитися до своєї діяльності.\n2.8 Працівнику заборонено прогулювати робочий день.\n2.9 Заборонено ображати колег будь-якому вигляді, як у рацію фракції, так і у рацію "Оголошення фракцій".\n2.10 Заборонено випрошувати підвищення.\n2.11 Заборонено влаштовувати конфлікти на робочому місці.\n2.12 Заборонено допускати та супроводжувати дезертирство.\n2.13 Заборонено рекламувати свій бізнес або вести мову про купівлю-продаж чого-небудь в робочі рації.\n2.14 Заборонено втручатися в чужу розмову і перебивати старших за званням.\n2.15 Заборонено застосовувати вогнепальну зброю щодо громадян, не маючи законних підстав.\n2.16 Заборонено спати (AFK) в недозволеному місці/на посту/в формі понад 5 хвилин.\n2.17 Заборонено ігнорування прохання/скарги/заяви від простих громадян.\n2.18 Заборонено бути відсутнім понад 7 днів на робочому місці без попередження.\n2.19 Заборонено не з\'являтися в стрій за наказом старшого за званням.\n2.20 Заборонено піддавати зниженню репутації органів СБУ.\n2.21 Заборонено карати громадянина, який вчинив адміністративне правопорушення або злочин, не маючи доказів на протиправні дії.\n2.22 Заборонено проявляти поведінку, неналежну працівнику.\n2.23 Заборонено оголошувати в розшук автомобіль/громадянина без доказів або відповідних підстав.\n2.24 Заборонено співпрацювати з ОЗУ, а також будь-якими іншими бандитськими організаціями.\n2.25 Заборонено поширювати тайни слідства, стратегічні завдання, загальне службове становище, склад.\n2.26 Заборонено покидати територію СБУ 1/2 рангу.\n2.27 Заборонено створення будь-яких прізвиськ, "кличок", "прізвиськ".\n2.28 Заборонено допускати третіх осіб на територію СБУ.\n2.29 Заборонено танцювати на робочому місці/на службі.\n2.30 Заборонено звільнятись, якщо маються догани, у разі звільнення "За власним бажанням", "Перевод" і маються догани, звільняється з причиною "Порушення статуту 2.30".\n2.31 Якщо працівник досяг 3/3 доган, звільняється з причиною "Порушення статуту 2.31".\n2.32 Заборонено їздити на не зареєстрованому ОТЗ по формі.\n2.33 Заборонено безпідставно оголошувати надзвичайний стан.\n2.34 Заборонено вживати тютюнові вироби [курити] в приміщеннях.\n2.35 Співробітник зобов\'язаний спілкуватися виключно на Українській мові.' },
-      { id: 603, category: 'statute', title: 'Глава 3. Обов\'язки працівників СБУ (3.1–3.18)', desc: '3.1 Представитись, перед тим як попросити документи під час перевірки.\n3.2 Стежити за порядком в області та дотриманням законодавства з боку цивільних осіб/державних організацій.\n3.3 Підкорятися старшим за званням.\n3.4 Проводити затримання тільки з напарником (у період з 21:00 до 10:00 дозволено виконувати службову діяльність поодинці).\n3.5 У робочий час працівник повинен виконувати свої обов\'язки: стояти на посту/затримувати розшукуваних злочинців тощо.\n3.6 Працівник після проходження співбесіди або з переводу має пройти СНК (спеціальний навчальний корпус).\n3.7 Працівник СБУ зобов\'язаний в робочому одязі спілкуватися з громадянами виключно державною мовою.\n3.8 Вимагати від громадян (груп громадян) залишити місце вчинення злочину, адміністративного правопорушення, місце події, якщо це необхідно для проведення слідчих дій.\n3.9 Відкривати вогонь, в особливих випадках (Закон "Про СБУ").\n3.10 Зупиняти транспортні засоби, якщо це необхідно для виконання покладених на СБУ обов\'язків із забезпечення безпеки в країні, перевіряти документи на право користування та керування автомобілем, а також на заборонені предмети.\n3.11 Надавати першу допомогу громадянам, які постраждали від злочинів, адміністративних правопорушень і нещасних випадків, а також громадянам, які перебувають у безпорадному стані або в стані, небезпечному для їхнього життя і здоров\'я.\n3.12 У разі звернення до працівника громадянина із заявою про злочин, про адміністративне правопорушення, про подію або в разі виявлення злочину, адміністративного правопорушення, події він зобов\'язаний вжити заходів щодо порятунку громадянина.\n3.13 Фіксувати будь-які дії з боку громадян, які вчинили адміністративне правопорушення або злочин, за який передбачено адміністративну/кримінальну відповідальність відповідно до законодавства.\n3.14 Після початку зміни співробітник зобов\'язаний зайти в спец рацію Discord.\n3.15 За рішенням генерала в СБУ може бути запроваджена переатестація. Кожен співробітник зобов\'язаний пройти її в встановлений час. Примітка: В разі незадовільно пройденої переатестації працівник СБУ може бути звільнений.\n3.16. Кожен співробітник під час служби зобов’язаний увімкнути боді-камеру та здійснювати відеозапис.\n3.17. Працівникам СБУ заборонено виписувати штрафи за ПДР.\n3.18 Працівникам СБУ заборонено здійснювати звичайний патруль по місту. Виняток: Дозволено для підрозділів яких це зобов\'язує.' },
+      { id: 603, category: 'statute', title: 'Глава 3. Обов\'язки працівників СБУ (3.1–3.18)', desc: '3.1 Представитись, перед тим як попросити документи під час перевірки.\n3.2 Стежити за порядком в області та дотриманням законодавства з боку цивільних осіб/державних організацій.\n3.3 Підкорятися старшим за званням.\n3.4 Проводити затримання тільки з напарником (у період з 21:00 до 10:00 дозволено виконувати службову діяльність поодинці).\n3.5 У робочий час працівник повинен виконувати свої обов\'язки: стояти на посту/затримувати розшукуваних злочинців тощо.\n3.6 Працівник після проходження співбесіди або з переводу має пройти СНК (спеціальний навчальний корпус).\n3.7 Працівник СБУ зобов\'язаний в робочому одязі спілкуватися з громадянами виключно державною мовою.\n3.8 Вимагати від громадян (груп громадян) залишити місце вчинення злочину, адміністративного правопорушення, місце події, якщо це необхідно для проведення слідчих дій.\n3.9 Відкривати вогонь, в особливих випадках (Закон "Про СБУ").\n3.10 Зупиняти транспортні засоби, якщо це необхідно для виконання покладених на СБУ обов\'язків із забезпечення безпеки в країні, перевіряти документи на право користування та керування автомобілем, а також на заборонені предмети.\n3.11 Надавати першу допомогу громадянам, які постраждали від злочинів, адміністративних правопорушень і нещасних випадків, а також громадянам, які перебувають у безпорадному стані або в стані, небезпечному для їхнього життя і здоров\'я.\n3.12 У разі звернення до працівника громадянина із заявою про злочин, про адміністративне правопорушення, про подію або в разі виявлення злочину, адміністративного правопорушення, події він зобов\'язаний вжити заходів щодо порятунку громадянина.\n3.13 Фіксувати будь-які дії з боку громадян, які вчинили адміністративне правопорушення або злочин, за який передбачено адміністративну/кримінальну відповідальність відповідно до законодавства.\n3.14 Після початку зміни співробітник зобов\'язаний зайти в спец рацію Discord.\n3.15 За рішенням генерала в СБУ може бути запроваджена переатестація. Кожен співробітник зобов\'язаний пройти її в встановлений час. Примітка: В разі незадовільно пройденої переатестації працівник СБУ може бути звільнений.\n3.16. Кожен співробітник під час служби зобов’язаний увімкнути боді-камеру та здійснювати відеозапис.\n3.17. Працівникам СБУ заборонено виписувати штрафи за ПДР.\n3.18. Працівникам СБУ заборонено здійснювати звичайний патруль по місту. Виняток: Дозволено для підрозділів яких це зобов\'язує.' },
       { id: 604, category: 'statute', title: 'Глава 4. Робочий/вільний/обідній час (4.1–4.6)', desc: '4.1 У вільний від роботи час працівники мають право вільно переміщатися по країні (після закінчення робочого дня).\n4.2 Працівник може бути викликаний і зобов\'язаний прибути за наказом старшого за званням.\n4.3 У разі якщо працівнику потрібна перерва, працівник повинен попередити керівника СБУ або його заступника.\n4.4 Заборонено відвідувати розважальні місця в робочий час (казино тощо).\n4.5 Заборонено купівлю нерухомості в робочий час.\n4.6 Заборонено прогулювати робочу змінну (Рахується якщо стоїш AFK в роздягальній).' },
       { id: 605, category: 'statute', title: 'Глава 5. Відповідальність працівника СБУ (5.1–5.2)', desc: '5.1 Працівник СБУ незалежно від посади, яку він обіймає, несе відповідальність за свої дії (бездіяльність) і за накази та розпорядження, які він віддає.\n5.2 За протиправні дії (бездіяльність) працівник СБУ несе відповідальність, встановлену законодавством України.' },
       { id: 606, category: 'statute', title: 'Глава 6. Використання транспорту (СТЗ / ОТЗ, 6.1–6.6)', desc: 'СТЗ — Службовий транспортний засіб. ОТЗ — Особистий транспортний засіб.\n6.1 Заборонено розкидати, залишати транспорт де попало. Для цього є відведені спеціальні парковки.\n6.2 Заборонено виконувати затримання/патруль/пости на своєму особистому транспорті. Виключення: спец. підрозділи СБУ яким надана така можливість.\n6.3 Паркувати особистий транспорт на службовій парковці дозволено зі звання майор.\n6.4 Заборонено використовувати службовий транспорт в особистих цілях.\n6.5 Заборонено використовувати проблискові маячки в особистих цілях у службовому транспорті.\n6.6 Заборонено їзда на ОТЗ по формі/без форми в робочий час.' },
@@ -2196,7 +2255,7 @@
       users: [
         {
           id: '[ДБР | КМД | 001 | #253]', pass: 'redut1', callsign: 'ГРОМ',
-          rank: 'полковник', position: 'Директор ДБ «Редут»',
+          department: 'КМД', rank: 'полковник', position: 'Директор ДБ «Редут»',
           role: 4, active: true, dossierLocked: true,
           commanderNote: 'Допуск до державної таємниці найвищої категорії.',
           dossier: {
@@ -2210,7 +2269,7 @@
         },
         {
           id: '[ДБР | ВЕКТОР | УОР-011 | #254]', pass: 'oper2', callsign: 'СОКІЛ',
-          rank: 'капітан', position: 'Старший оперативний офіцер УОР «ВЕКТОР»',
+          department: 'УОР «ВЕКТОР»', rank: 'капітан', position: 'Старший оперативний офіцер УОР «ВЕКТОР»',
           role: 2, active: true, dossierLocked: true,
           commanderNote: 'Закріплений за напрямком оперативної розробки ОЗГ.',
           dossier: {
@@ -2224,7 +2283,7 @@
         },
         {
           id: '[ДБР | КОНТУР | УАД-033 | #255]', pass: 'kursant3', callsign: 'ТИХИЙ',
-          rank: 'курсант', position: 'Позаштатний агент / Слухач',
+          department: 'СНК / Резерв', rank: 'курсант', position: 'Позаштатний агент / Слухач',
           role: 1, active: true, dossierLocked: false, commanderNote: '',
           dossier: {
             fullname: '', callsign: 'ТИХИЙ', discord: '', spec: '',
@@ -2412,7 +2471,6 @@
     updateClock();
     syncFromCloud(false);
 
-    // Авторизація
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       await syncFromCloud(false);
@@ -2427,12 +2485,7 @@
       enterTerminal(user);
     });
 
-    function enterTerminal(user) {
-      currentUser = user;
-      document.getElementById('login-error').style.display = 'none';
-      document.getElementById('login-view').style.display = 'none';
-      document.getElementById('app-view').style.display = 'block';
-
+    function updateRoleHeaderUI(user) {
       const roleNames = {
         4: 'НАЧАЛЬНИК [4]',
         3: 'КЕРІВНИЦТВО / СБУ [3]',
@@ -2443,6 +2496,15 @@
       const badge = document.getElementById('header-role-badge');
       badge.textContent = roleNames[user.role] || `РІВЕНЬ [${user.role}]`;
       badge.className = `role-badge role-${user.role}`;
+    }
+
+    function enterTerminal(user) {
+      currentUser = user;
+      document.getElementById('login-error').style.display = 'none';
+      document.getElementById('login-view').style.display = 'none';
+      document.getElementById('app-view').style.display = 'block';
+
+      updateRoleHeaderUI(user);
 
       const isFullAdmin = hasFullAdminRights(user);
       const isCmd = hasCommandRights(user);
@@ -2502,12 +2564,12 @@
       renderTargets();
       renderReports();
       renderGuide();
+      renderPersonnel();
       renderBlacklist();
       renderDossier();
       if (hasFullAdminRights(currentUser)) {
         renderRecruitment();
         renderAdmin();
-        renderPersonnel();
       }
     }
 
@@ -2522,7 +2584,7 @@
       `).join('');
     }
 
-    // ================= НОВИНИ (РІВНІ 3 І 4) =================
+    // ================= НОВИНИ =================
     function renderNews() {
       const list = document.getElementById('news-list');
       const canManageNews = hasCommandRights(currentUser);
@@ -2701,7 +2763,7 @@
       showToast('Пріоритетну ціль знято.');
     }
 
-    // ================= РЕКРУТИНГ ТА ЧОРНИЙ СПИСОК ПІДРОЗДІЛУ =================
+    // ================= РЕКРУТИНГ ТА ЧС =================
     function openTransferModal() {
       document.getElementById('transfer-modal').classList.add('open');
     }
@@ -3359,6 +3421,73 @@
       renderArticleBucket('statute', 'guide-statute-list');
     }
 
+    // ================= ОСОБОВИЙ СКЛАД (О/С) =================
+    function inferDepartment(user) {
+      if (user.department) return user.department;
+      const hay = `${user.id || ''} ${user.position || ''} ${user.dossier?.spec || ''}`.toUpperCase();
+      if (hay.includes('КМД') || hay.includes('ДИРЕКТОР') || hay.includes('ЗАСТУПНИК')) return 'КМД';
+      if (hay.includes('ВЕКТОР') || hay.includes('УОР')) return 'УОР «ВЕКТОР»';
+      if (hay.includes('КОНТУР') || hay.includes('УАД')) return 'УАД «КОНТУР»';
+      return 'СНК / Резерв';
+    }
+
+    function renderPersonnel() {
+      const cmdBox = document.getElementById('personnel-command-list');
+      const deptGrid = document.getElementById('personnel-departments-grid');
+      if (!cmdBox || !deptGrid) return;
+
+      const usersWithDept = (state.users || []).map(u => ({
+        ...u,
+        _dept: inferDepartment(u)
+      }));
+
+      const commandList = usersWithDept.filter(u => u._dept === 'КМД' || u.role === 4);
+      const uniqueCommand = Array.from(new Map(commandList.map(u => [u.id, u])).values());
+
+      const renderMemberCard = (u) => `
+        <div class="guide-item">
+          <div>
+            <div style="font-weight:700; color:#fff; font-size:0.9rem;">
+              ${u.callsign}
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--gold); margin-left:6px;">${u.rank || '—'}</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">${u.position || 'Посаду не вказано'}</div>
+            <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim); margin-top:3px;">${u.id} • ${u._dept}</div>
+          </div>
+          <span class="tag-status ${u.active ? 'st-agent' : 'st-wanted'}">${u.active ? 'В СТРОЮ' : 'БЛОК'}</span>
+        </div>
+      `;
+
+      cmdBox.innerHTML = uniqueCommand.length
+        ? uniqueCommand.map(renderMemberCard).join('')
+        : '<div style="font-size:0.82rem; color:var(--text-dim);">Керівний склад не зазначено.</div>';
+
+      const deptOrder = ['УОР «ВЕКТОР»', 'УАД «КОНТУР»', 'СНК / Резерв'];
+      const extraDepts = Array.from(new Set(
+        usersWithDept
+          .map(u => u._dept)
+          .filter(d => d !== 'КМД' && !deptOrder.includes(d))
+      ));
+      const allDepts = [...deptOrder, ...extraDepts];
+
+      deptGrid.innerHTML = allDepts.map(deptName => {
+        const members = usersWithDept.filter(u => u._dept === deptName);
+        return `
+          <div class="card-tactical">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 style="font-size:0.96rem; color:var(--gold);">${deptName}</h3>
+              <span class="tag-status st-watch">О/С: ${members.length}</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${members.length
+                ? members.map(renderMemberCard).join('')
+                : '<div style="font-size:0.82rem; color:var(--text-dim);">У цьому відділі наразі немає закріплених бійців.</div>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     // ================= ОСОБОВА СПРАВА =================
     function toggleSpouseField() {
       const val = document.getElementById('d-marital').value;
@@ -3463,14 +3592,57 @@
       showToast('Особову справу завірено та передано в архів.');
     });
 
-    // ================= АДМІН-ПАНЕЛЬ (РІВЕНЬ 4) =================
-        function inferDepartment(user) {
-      if (user.department) return user.department;
-      const hay = `${user.id || ''} ${user.position || ''} ${user.dossier?.spec || ''}`.toUpperCase();
-      if (hay.includes('КМД') || hay.includes('ДИРЕКТОР') || hay.includes('ЗАСТУПНИК')) return 'КМД';
-      if (hay.includes('ВЕКТОР') || hay.includes('УОР')) return 'УОР «ВЕКТОР»';
-      if (hay.includes('КОНТУР') || hay.includes('УАД')) return 'УАД «КОНТУР»';
-      return 'СНК / Резерв';
+    // ================= АДМІН-ПАНЕЛЬ ТА РЕДАГУВАННЯ АКАУНТІВ =================
+    function renderAdmin() {
+      const tbody = document.getElementById('admin-users-tbody');
+      tbody.innerHTML = state.users.map(u => {
+        const rankOptions = RANKS.map(r => `<option value="${r}" ${(u.rank || 'курсант') === r ? 'selected' : ''}>${r}</option>`).join('');
+        const deptLabel = inferDepartment(u);
+        return `
+          <tr>
+            <td>
+              <div style="font-family:var(--font-mono); color:var(--gold); font-weight:600; font-size:0.75rem;">${u.id}</div>
+              <div style="font-size:0.84rem; color:#fff;">${u.callsign}</div>
+            </td>
+            <td>
+              <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--green-ok); margin-bottom:4px;">${deptLabel}</div>
+              <select class="select-tactical" style="padding:5px 8px; font-size:0.78rem; min-width:140px;" onchange="changeUserRank('${encodeURIComponent(u.id)}', this.value)">
+                ${rankOptions}
+              </select>
+            </td>
+            <td>
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:4px;">Поточна: <strong style="color:#fff;">${u.position || 'Не призначено'}</strong></div>
+              <div class="assign-box">
+                <input class="input-tactical" id="pos-input-${encodeURIComponent(u.id)}" placeholder="Назва посади..." style="padding:5px 8px; font-size:0.76rem;" />
+                <button type="button" class="btn-tactical btn-gold btn-sm" style="padding:5px 9px; font-size:0.72rem;" onclick="assignPosition('${encodeURIComponent(u.id)}')">Призначити</button>
+              </div>
+            </td>
+            <td>
+              <select class="select-tactical" style="padding:5px 8px; font-size:0.76rem;" onchange="changeUserRole('${encodeURIComponent(u.id)}', this.value)" ${u.id === currentUser.id ? 'disabled' : ''}>
+                <option value="1" ${u.role === 1 ? 'selected' : ''}>Рівень 1</option>
+                <option value="2" ${u.role === 2 ? 'selected' : ''}>Рівень 2</option>
+                <option value="3" ${u.role === 3 ? 'selected' : ''}>Рівень 3</option>
+                <option value="4" ${u.role === 4 ? 'selected' : ''}>Рівень 4</option>
+              </select>
+            </td>
+            <td>
+              <button class="btn-tactical btn-outline btn-sm" onclick="openDossierModal('${encodeURIComponent(u.id)}')">
+                ${u.dossierLocked ? 'Відкрити' : 'Порожнє'}
+              </button>
+            </td>
+            <td><span class="tag-status ${u.active ? 'st-agent' : 'st-wanted'}">${u.active ? 'Активний' : 'Заблокований'}</span></td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-tactical btn-outline btn-sm" onclick="openEditUserModal('${encodeURIComponent(u.id)}')">Ред.</button>
+                ${u.id !== currentUser.id ? `
+                  <button type="button" class="btn-tactical btn-outline btn-sm" onclick="toggleUserActive('${encodeURIComponent(u.id)}')">${u.active ? 'Забрати доступ' : 'Відновити'}</button>
+                  <button type="button" class="btn-tactical btn-danger btn-sm" onclick="deleteUser('${encodeURIComponent(u.id)}')">Видалити</button>
+                ` : '<span style="font-size:0.75rem; color:var(--text-dim); align-self:center;">Поточний</span>'}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function openEditUserModal(encodedId) {
@@ -3533,16 +3705,7 @@
 
       if (currentUser && currentUser.id === originalId) {
         currentUser = u;
-        const roleNames = {
-          4: 'НАЧАЛЬНИК [4]',
-          3: 'КЕРІВНИЦТВО / СБУ [3]',
-          2: 'ОПЕРАТИВНИК [2]',
-          1: 'КУРСАНТ [1]'
-        };
-        document.getElementById('header-callsign').textContent = u.callsign;
-        const badge = document.getElementById('header-role-badge');
-        badge.textContent = roleNames[u.role] || `РІВЕНЬ [${u.role}]`;
-        badge.className = `role-badge role-${u.role}`;
+        updateRoleHeaderUI(u);
       }
 
       addAudit(`${currentUser.callsign} оновив акаунт ${u.callsign} (${u.id}, відділ: ${u.department}, рівень: ${u.role}).`);
@@ -3552,115 +3715,6 @@
       showToast(`Акаунт ${u.callsign} оновлено без перевходу.`);
     });
 
-    function renderPersonnel() {
-      const cmdBox = document.getElementById('personnel-command-list');
-      const deptGrid = document.getElementById('personnel-departments-grid');
-      if (!cmdBox || !deptGrid) return;
-
-      const usersWithDept = (state.users || []).map(u => ({
-        ...u,
-        _dept: inferDepartment(u)
-      }));
-
-      const commandList = usersWithDept.filter(u => u._dept === 'КМД' || u.role === 4);
-      const uniqueCommand = Array.from(new Map(commandList.map(u => [u.id, u])).values());
-
-      const renderMemberCard = (u) => `
-        <div class="guide-item">
-          <div>
-            <div style="font-weight:700; color:#fff; font-size:0.9rem;">
-              ${u.callsign}
-              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--gold); margin-left:6px;">${u.rank || '—'}</span>
-            </div>
-            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">${u.position || 'Посаду не вказано'}</div>
-            <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim); margin-top:3px;">${u.id} • ${u._dept}</div>
-          </div>
-          <span class="tag-status ${u.active ? 'st-agent' : 'st-wanted'}">${u.active ? 'В СТРОЮ' : 'БЛОК'}</span>
-        </div>
-      `;
-
-      cmdBox.innerHTML = uniqueCommand.length
-        ? uniqueCommand.map(renderMemberCard).join('')
-        : '<div style="font-size:0.82rem; color:var(--text-dim);">Керівний склад не зазначено.</div>';
-
-      const deptOrder = ['УОР «ВЕКТОР»', 'УАД «КОНТУР»', 'СНК / Резерв'];
-      const extraDepts = Array.from(new Set(
-        usersWithDept
-          .map(u => u._dept)
-          .filter(d => d !== 'КМД' && !deptOrder.includes(d))
-      ));
-      const allDepts = [...deptOrder, ...extraDepts];
-
-      deptGrid.innerHTML = allDepts.map(deptName => {
-        const members = usersWithDept.filter(u => u._dept === deptName);
-        return `
-          <div class="card-tactical">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <h3 style="font-size:0.96rem; color:var(--gold);">${deptName}</h3>
-              <span class="tag-status st-watch">О/С: ${members.length}</span>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:8px;">
-              ${members.length
-                ? members.map(renderMemberCard).join('')
-                : '<div style="font-size:0.82rem; color:var(--text-dim);">У цьому відділі наразі немає закріплених бійців.</div>'}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderAdmin() {
-      const tbody = document.getElementById('admin-users-tbody');
-      tbody.innerHTML = state.users.map(u => {
-        const rankOptions = RANKS.map(r => `<option value="${r}" ${(u.rank || 'курсант') === r ? 'selected' : ''}>${r}</option>`).join('');
-        return `
-          <tr>
-            <td>
-              <div style="font-family:var(--font-mono); color:var(--gold); font-weight:600; font-size:0.75rem;">${u.id}</div>
-              <div style="font-size:0.84rem; color:#fff;">${u.callsign}</div>
-            </td>
-            <td>
-              <select class="select-tactical" style="padding:5px 8px; font-size:0.78rem; min-width:145px;" onchange="changeUserRank('${encodeURIComponent(u.id)}', this.value)">
-                ${rankOptions}
-              </select>
-            </td>
-            <td>
-              <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:4px;">Поточна: <strong style="color:#fff;">${u.position || 'Не призначено'}</strong></div>
-              <div class="assign-box">
-                <input class="input-tactical" id="pos-input-${encodeURIComponent(u.id)}" placeholder="Назва посади..." style="padding:5px 8px; font-size:0.76rem;" />
-                <button type="button" class="btn-tactical btn-gold btn-sm" style="padding:5px 9px; font-size:0.72rem;" onclick="assignPosition('${encodeURIComponent(u.id)}')">Призначити</button>
-              </div>
-            </td>
-            <td>
-              <select class="select-tactical" style="padding:5px 8px; font-size:0.76rem;" onchange="changeUserRole('${encodeURIComponent(u.id)}', this.value)" ${u.id === currentUser.id ? 'disabled' : ''}>
-                <option value="1" ${u.role === 1 ? 'selected' : ''}>Рівень 1</option>
-                <option value="2" ${u.role === 2 ? 'selected' : ''}>Рівень 2</option>
-                <option value="3" ${u.role === 3 ? 'selected' : ''}>Рівень 3</option>
-                <option value="4" ${u.role === 4 ? 'selected' : ''}>Рівень 4</option>
-              </select>
-            </td>
-            <td>
-              <button class="btn-tactical btn-outline btn-sm" onclick="openDossierModal('${encodeURIComponent(u.id)}')">
-                ${u.dossierLocked ? 'Відкрити' : 'Порожнє'}
-              </button>
-            </td>
-            <td><span class="tag-status ${u.active ? 'st-agent' : 'st-wanted'}">${u.active ? 'Активний' : 'Заблокований'}</span></td>
-            <td>
-                       ${u.id !== currentUser.id ? `
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn-tactical btn-outline btn-sm" onclick="openEditUserModal('${encodeURIComponent(u.id)}')">Ред.</button>
-              <button class="btn-tactical btn-outline btn-sm" onclick="toggleUserActive('${encodeURIComponent(u.id)}')">${u.active ? 'Забрати доступ' : 'Відновити'}</button>
-              <button class="btn-tactical btn-danger btn-sm" onclick="deleteUser('${encodeURIComponent(u.id)}')">Видалити</button>
-            </div>
-          ` : '<span style="font-size:0.75rem; color:var(--text-dim);">Поточний</span>'}
-
-              ` : '<span style="font-size:0.75rem; color:var(--text-dim);">Поточний</span>'}
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
     function changeUserRank(encodedId, newRank) {
       const id = decodeURIComponent(encodedId);
       const u = state.users.find(x => x.id === id);
@@ -3668,7 +3722,7 @@
       u.rank = newRank;
       addAudit(`${currentUser.callsign} встановив звання «${newRank}» для ${u.callsign}.`);
       saveState();
-      renderAudit();
+      renderAll();
       showToast(`Звання ${u.callsign} оновлено: ${newRank}.`);
     }
 
@@ -3705,7 +3759,7 @@
       if (!u) return;
       const d = u.dossier || {};
       document.getElementById('modal-dossier-title').textContent = `Особова справа: ${u.callsign}`;
-      document.getElementById('modal-dossier-sub').textContent = `ЖЕТОН: ${u.id} • ЗВАННЯ: ${(u.rank || '—').toUpperCase()} • ПОСАДА: ${u.position || '—'}`;
+      document.getElementById('modal-dossier-sub').textContent = `ЖЕТОН: ${u.id} • ВІДДІЛ: ${inferDepartment(u)} • ЗВАННЯ: ${(u.rank || '—').toUpperCase()} • ПОСАДА: ${u.position || '—'}`;
 
       const vehiclesHtml = (d.vehicles && d.vehicles.length)
         ? d.vehicles.map(v => `<div style="font-family:var(--font-mono); font-size:0.8rem; margin-top:4px;">• ${v.model || 'ТЗ'} | д/н: <strong>${v.plate || '—'}</strong> | техпаспорт: ${v.techpass || '—'}</div>`).join('')
@@ -3755,6 +3809,7 @@
       if (!hasFullAdminRights(currentUser)) return;
       const id = document.getElementById('u-id').value.trim().toUpperCase();
       const callsign = document.getElementById('u-callsign').value.trim().toUpperCase();
+      const department = document.getElementById('u-dept').value;
       const pass = document.getElementById('u-pass').value.trim();
       const role = Number(document.getElementById('u-role').value);
 
@@ -3764,11 +3819,11 @@
       }
 
       state.users.push({
-        id, pass, callsign, rank: 'курсант', position: 'Слухач академії',
+        id, pass, callsign, department, rank: 'курсант', position: 'Слухач академії',
         role, active: true, dossierLocked: false, commanderNote: '',
         dossier: { fullname: '', callsign, discord: '', spec: '', phone: '', card: '', address: '', marital: 'single', spouse: '', vehicles: [], bio: '' }
       });
-      addAudit(`${currentUser.callsign} видав доступ новому співробітнику: ${callsign} (Рівень ${role}).`);
+      addAudit(`${currentUser.callsign} видав доступ новому співробітнику: ${callsign} (${department}, Рівень ${role}).`);
       saveState();
       e.target.reset();
       toggleBox('new-user-box');
@@ -3784,7 +3839,7 @@
         u.role = Number(newRole);
         addAudit(`${currentUser.callsign} змінив рівень доступу ${u.callsign} на Рівень ${u.role}.`);
         saveState();
-        renderAudit();
+        renderAll();
         showToast(`Рівень доступу для ${u.callsign} змінено.`);
       }
     }
@@ -3797,7 +3852,6 @@
         u.active = !u.active;
         addAudit(`${currentUser.callsign} ${u.active ? 'відновив доступ' : 'заблокував доступ'} для ${u.callsign}.`);
         saveState();
-        renderAdmin();
         renderAll();
         showToast(u.active ? `Доступ для ${u.callsign} відновлено.` : `Доступ для ${u.callsign} анульовано.`);
       }
@@ -3810,7 +3864,6 @@
       state.users = state.users.filter(x => x.id !== id);
       addAudit(`${currentUser.callsign} видалив акаунт ${u ? u.callsign : id}.`);
       saveState();
-      renderAdmin();
       renderAll();
       showToast(`Обліковий запис видалено з бази.`);
     }
@@ -3910,67 +3963,5 @@
       loadTrack(0, false);
     }
   </script>
-    <!-- Модальне вікно редагування акаунта (Рівень 4) -->
-  <div id="edit-user-modal" class="modal-backdrop" onclick="if(event.target === this) closeEditUserModal()">
-    <div class="modal-card" style="max-width:560px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px; margin-bottom:14px;">
-        <div>
-          <h3 style="font-size:1.05rem; color:var(--gold);">Редагування акаунта</h3>
-          <p style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">Зміни застосовуються одразу без перевходу в систему</p>
-        </div>
-        <button type="button" class="btn-tactical btn-outline btn-sm" onclick="closeEditUserModal()">✕</button>
-      </div>
-
-      <form id="edit-user-form">
-        <input type="hidden" id="eu-original-id" />
-        <div class="grid-2">
-          <div class="field-group">
-            <label class="field-label" for="eu-id">Логін / Номер жетона</label>
-            <input class="input-tactical" id="eu-id" required />
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="eu-callsign">Позивний</label>
-            <input class="input-tactical" id="eu-callsign" required />
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="eu-pass">Пароль / Код доступу</label>
-            <input class="input-tactical" id="eu-pass" required />
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="eu-role">Рівень доступу</label>
-            <select class="select-tactical" id="eu-role">
-              <option value="1">Рівень 1</option>
-              <option value="2">Рівень 2</option>
-              <option value="3">Рівень 3</option>
-              <option value="4">Рівень 4</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="eu-dept">Відділ / Управління</label>
-            <select class="select-tactical" id="eu-dept">
-              <option value="КМД">КМД — Командування Департаменту</option>
-              <option value="УОР «ВЕКТОР»">УОР «ВЕКТОР»</option>
-              <option value="УАД «КОНТУР»">УАД «КОНТУР»</option>
-              <option value="СНК / Резерв">СНК / Резерв</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="eu-rank">Звання</label>
-            <select class="select-tactical" id="eu-rank"></select>
-          </div>
-          <div class="field-group" style="grid-column: 1 / -1;">
-            <label class="field-label" for="eu-position">Посада</label>
-            <input class="input-tactical" id="eu-position" />
-          </div>
-        </div>
-
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
-          <button type="button" class="btn-tactical btn-outline btn-sm" onclick="closeEditUserModal()">Скасувати</button>
-          <button type="submit" class="btn-tactical btn-gold btn-sm">Зберегти зміни</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
 </body>
 </html>
