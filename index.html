@@ -914,6 +914,151 @@
       opacity: 1;
     }
 
+    /* ================= ТАКТИЧНИЙ АУДІОПЛЕЄР «СОКІЛ» ================= */
+    .sokil-player {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      width: 280px;
+      background: rgba(14, 19, 27, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      transition: all 0.25s var(--ease-tactical);
+    }
+
+    .sokil-player.minimized {
+      width: auto;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    .sokil-player.minimized .sp-body {
+      display: none;
+    }
+
+    .sp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sp-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .sp-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .sokil-player.playing .sp-dot {
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      animation: pulseDot 1.6s infinite;
+    }
+
+    .sp-track-name {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sp-min-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 2px 4px;
+    }
+
+    .sp-min-btn:hover { color: var(--gold); }
+
+    .sp-body {
+      margin-top: 10px;
+    }
+
+    .sp-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .sp-range {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+      height: 4px;
+    }
+
+    .sp-time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .sp-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sp-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sp-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sp-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .sp-btn.play {
+      background: var(--gold);
+      color: #0b0e13;
+      border-color: var(--gold);
+      font-weight: 700;
+      padding: 5px 12px;
+    }
+
+    .sp-vol-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      width: 96px;
+    }
+
     @media (max-width: 1120px) {
       .desktop-nav { display: none; }
       .mobile-bottom-nav { display: flex; }
@@ -922,6 +1067,11 @@
       .user-name-hide { display: none; }
       .vehicle-row { grid-template-columns: 1fr; }
       .dossier-grid-view { grid-template-columns: 1fr; }
+      .sokil-player {
+        bottom: 72px;
+        right: 12px;
+        width: 260px;
+      }
     }
 
     @media (max-width: 480px) {
@@ -1237,7 +1387,7 @@
         <div class="grid-2" id="targets-list"></div>
       </section>
 
-      <!-- 4. РАПОРТИ Зі ЗМІНОЮ СТАТУСУ -->
+      <!-- 4. РАПОРТИ ЗІ ЗМІНОЮ СТАТУСУ -->
       <section id="tab-reports" class="section-page">
         <div class="page-header">
           <div>
@@ -1717,6 +1867,40 @@
   </div>
 
   <div id="toast" class="toast"></div>
+
+  <!-- Мініплеєр фонової атмосфери «СОКІЛ» -->
+  <aside id="sokil-player" class="sokil-player" aria-label="Аудіоплеєр">
+    <div class="sp-header">
+      <div class="sp-title-wrap">
+        <span class="sp-dot"></span>
+        <span id="sp-track-title" class="sp-track-name">Не вибрано</span>
+      </div>
+      <button type="button" class="sp-min-btn" id="sp-min-btn" title="Згорнути / Розгорнути" onclick="togglePlayerMinimize()">—</button>
+    </div>
+
+    <div class="sp-body">
+      <div class="sp-progress-wrap">
+        <input type="range" id="sp-seek" class="sp-range" min="0" max="100" value="0" />
+        <div class="sp-time-row">
+          <span id="sp-time-cur">00:00</span>
+          <span id="sp-time-dur">00:00</span>
+        </div>
+      </div>
+
+      <div class="sp-controls">
+        <div class="sp-btns">
+          <button type="button" class="sp-btn" onclick="prevTrack()" title="Попередній">⏮</button>
+          <button type="button" class="sp-btn play" id="sp-play-btn" onclick="togglePlay()">▶</button>
+          <button type="button" class="sp-btn" onclick="nextTrack()" title="Наступний">⏭</button>
+        </div>
+        <div class="sp-vol-wrap">
+          <button type="button" class="sp-btn" id="sp-mute-btn" onclick="toggleMute()" style="padding:3px 6px;" title="Звук">🔊</button>
+          <input type="range" id="sp-vol" class="sp-range" min="0" max="1" step="0.01" value="0.35" />
+        </div>
+      </div>
+    </div>
+    <audio id="sokil-audio" preload="metadata"></audio>
+  </aside>
   <script>
     // ================= ВЕРСІЯ ПЛАТФОРМИ «СОКІЛ» =================
     const SOKIL_VERSION = 'v1.2 BETA';
@@ -1761,11 +1945,6 @@
       'Чорний список': { cls: 'st-wanted' }
     };
 
-    // Рівні допуску:
-    // 4 — Начальник / Директор ДБ «Редут» (рекрутинг, ЧС, доступи, кадри, довідник, усі статуси)
-    // 3 — Заступники начальника та Голова / Генерал СБУ (новини, пріоритетні цілі, статуси цілей/рапортів/картотеки)
-    // 2 — Оперативний склад / Агенти (картотека, рапорти, зміна статусів карток, довідник, ЧС)
-    // 1 — Курсанти / Слухачі (зведення, пріоритетні цілі, картотека, рапорти, довідник, ЧС, особова справа)
     function hasCommandRights(user) {
       return Boolean(user && user.role >= 3);
     }
@@ -1839,7 +2018,7 @@
           title: 'Наказ керівництва ДБ «Редут» №16',
           author: 'ГРОМ',
           date: 'Сьогодні',
-          body: 'Платформу оновлено до СОКІЛ v1.2 BETA. Додано гнучку зміну статусів рапортів, пріоритетних цілей та об\'єктів, кабінет рекрутингу та загальний Чорний список підрозділу.'
+          body: 'Платформу оновлено до СОКІЛ v1.2 BETA. Додано гнучку зміну статусів рапортів, пріоритетних цілей та об\'єктів, кабінет рекрутингу, загальний Чорний список та фоновий аудіоплеєр.'
         }
       ],
       guide: [
@@ -1891,7 +2070,7 @@
       if (topbarEl) topbarEl.textContent = `СОКІЛ ${SOKIL_VERSION} • СБУ ДСК`;
     }
 
-       function normalizeState(raw) {
+    function normalizeState(raw) {
       const normalized = {
         users: Array.isArray(raw?.users) && raw.users.length ? raw.users : structuredClone(DEFAULT_STATE.users),
         priorityTargets: Array.isArray(raw?.priorityTargets) ? raw.priorityTargets : structuredClone(DEFAULT_STATE.priorityTargets),
@@ -1903,12 +2082,12 @@
         reports: Array.isArray(raw?.reports) ? raw.reports : structuredClone(DEFAULT_STATE.reports),
         audit: Array.isArray(raw?.audit) ? raw.audit : structuredClone(DEFAULT_STATE.audit)
       };
-      const grom = normalized.users.find(u =>
+      // Прив'язка 4-го рівня виключно до точного ідентифікатора жетона/ID
+      const commander = normalized.users.find(u =>
         String(u.id).toUpperCase().includes('КМД-001') ||
-        String(u.id).includes('#253') ||
-        String(u.callsign).toUpperCase() === 'ГРОМ'
+        String(u.id).includes('#253')
       );
-      if (grom) grom.role = 4;
+      if (commander) commander.role = 4;
       return normalized;
     }
 
@@ -2177,7 +2356,7 @@
       showToast('Публікацію видалено.');
     }
 
-    // ================= ПРІОРИТЕТНІ ЦІЛІ (СТАТУСИ + ДОДАВАННЯ РІВНІ 3 І 4) =================
+    // ================= ПРІОРИТЕТНІ ЦІЛІ =================
     function changePriorityStatus(id, newStatus) {
       if (!hasCommandRights(currentUser)) return;
       const p = (state.priorityTargets || []).find(x => String(x.id) === String(id));
@@ -2487,7 +2666,7 @@
       `).join('');
     }
 
-    // ================= ОПЦІОНАЛЬНЕ ФОТО («ВИСКАКУВАЧ») =================
+    // ================= ОПЦІОНАЛЬНЕ ФОТО =================
     function openPhotoModal(scope) {
       activePhotoScope = scope;
       tempModalPhoto = draftPhotos[scope] || '';
@@ -2605,7 +2784,7 @@
       });
     }
 
-    // ================= КАРТОТЕКА ОБ'ЄКТІВ (СТАТУСИ + ДОДАВАННЯ) =================
+    // ================= КАРТОТЕКА ОБ'ЄКТІВ =================
     function setTargetFilter(f) {
       targetFilter = f;
       document.querySelectorAll('#target-filter-chips .chip-btn').forEach(b => {
@@ -2715,7 +2894,7 @@
       showToast('Досьє на об’єкт додано до картотеки.');
     });
 
-    // ================= РАПОРТИ (СТАТУСИ + ПОДАЧА) =================
+    // ================= РАПОРТИ =================
     function changeReportStatus(id, newStatus) {
       if (!hasOperRights(currentUser)) return;
       const r = state.reports.find(x => String(x.id) === String(id));
@@ -3204,6 +3383,100 @@
       renderAdmin();
       renderAll();
       showToast(`Обліковий запис видалено з бази.`);
+    }
+
+    // ================= АУДІОПЛЕЄР «СОКІЛ» =================
+    // Поклади свої .mp3 файли в папку music/ поруч з index.html
+    const PLAYLIST = [
+      { title: "Theme 01 — Redut Ambient", src: "music/track1.mp3" },
+      { title: "Theme 02 — Night Watch", src: "music/track2.mp3" }
+    ];
+
+    let currentTrackIdx = 0;
+    const audioEl = document.getElementById('sokil-audio');
+    const playerBox = document.getElementById('sokil-player');
+    const playBtn = document.getElementById('sp-play-btn');
+    const seekBar = document.getElementById('sp-seek');
+    const volBar = document.getElementById('sp-vol');
+    const muteBtn = document.getElementById('sp-mute-btn');
+    const titleEl = document.getElementById('sp-track-title');
+    const curTimeEl = document.getElementById('sp-time-cur');
+    const durTimeEl = document.getElementById('sp-time-dur');
+
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function loadTrack(idx, autoPlay = false) {
+      if (!PLAYLIST.length) return;
+      currentTrackIdx = (idx + PLAYLIST.length) % PLAYLIST.length;
+      const track = PLAYLIST[currentTrackIdx];
+      audioEl.src = track.src;
+      titleEl.textContent = track.title;
+      seekBar.value = 0;
+      curTimeEl.textContent = '00:00';
+      durTimeEl.textContent = '00:00';
+      if (autoPlay) audioEl.play().catch(() => {});
+    }
+
+    function togglePlay() {
+      if (!audioEl.src) loadTrack(0);
+      if (audioEl.paused) {
+        audioEl.play().catch(() => showToast('Не вдалося запустити трек. Перевір шлях до MP3 у папці music/.'));
+      } else {
+        audioEl.pause();
+      }
+    }
+
+    function nextTrack() { loadTrack(currentTrackIdx + 1, !audioEl.paused); }
+    function prevTrack() { loadTrack(currentTrackIdx - 1, !audioEl.paused); }
+
+    function toggleMute() {
+      audioEl.muted = !audioEl.muted;
+      muteBtn.textContent = audioEl.muted ? '🔇' : '🔊';
+    }
+
+    function togglePlayerMinimize() {
+      const isMin = playerBox.classList.toggle('minimized');
+      document.getElementById('sp-min-btn').textContent = isMin ? '🎵' : '—';
+    }
+
+    if (audioEl) {
+      audioEl.volume = Number(volBar.value);
+      audioEl.addEventListener('play', () => {
+        playBtn.textContent = '⏸';
+        playerBox.classList.add('playing');
+      });
+      audioEl.addEventListener('pause', () => {
+        playBtn.textContent = '▶';
+        playerBox.classList.remove('playing');
+      });
+      audioEl.addEventListener('loadedmetadata', () => {
+        durTimeEl.textContent = fmtTime(audioEl.duration);
+      });
+      audioEl.addEventListener('timeupdate', () => {
+        if (audioEl.duration) {
+          seekBar.value = (audioEl.currentTime / audioEl.duration) * 100;
+          curTimeEl.textContent = fmtTime(audioEl.currentTime);
+        }
+      });
+      audioEl.addEventListener('ended', nextTrack);
+
+      seekBar.addEventListener('input', () => {
+        if (audioEl.duration) {
+          audioEl.currentTime = (seekBar.value / 100) * audioEl.duration;
+        }
+      });
+      volBar.addEventListener('input', () => {
+        audioEl.volume = Number(volBar.value);
+        audioEl.muted = audioEl.volume === 0;
+        muteBtn.textContent = audioEl.muted ? '🔇' : '🔊';
+      });
+
+      loadTrack(0, false);
     }
   </script>
 </body>
