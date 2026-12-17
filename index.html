@@ -3387,10 +3387,12 @@
 
     // ================= АУДІОПЛЕЄР «СОКІЛ» =================
     // Поклади свої .mp3 файли в папку music/ поруч з index.html
-    const PLAYLIST = [
-      { title: "Theme 01 — Redut Ambient", src: "music/track1.mp3" },
-      { title: "Theme 02 — Night Watch", src: "music/track2.mp3" }
-    ];
+  const PLAYLIST = [
+  {
+    title: "Modern Talking — You're My Heart, You're My Soul",
+    src: "music/" + encodeURIComponent("Modern Talking You're My Heart, You're My Soul.mp3")
+  }
+];
 
     let currentTrackIdx = 0;
     const audioEl = document.getElementById('sokil-audio');
