@@ -1228,6 +1228,7 @@
           <button class="nav-tab" data-tab="targets" onclick="switchTab('targets')">Картотека</button>
           <button class="nav-tab" data-tab="reports" onclick="switchTab('reports')">Рапорти</button>
           <button class="nav-tab" data-tab="guide" onclick="switchTab('guide')">Довідник</button>
+          <button class="nav-tab" data-tab="personnel" onclick="switchTab('personnel')">О/С</button>
           <button class="nav-tab" data-tab="blacklist" onclick="switchTab('blacklist')">ЧС підрозділу</button>
           <button class="nav-tab" data-tab="dossier" onclick="switchTab('dossier')">Особова справа</button>
           <button class="nav-tab" data-tab="recruitment" id="nav-recruitment-desktop" onclick="switchTab('recruitment')">Рекрутинг</button>
@@ -1242,6 +1243,24 @@
         </div>
       </div>
     </header>
+    
+      <!-- О/С ПІДРОЗДІЛУ -->
+      <section id="tab-personnel" class="section-page">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Особовий склад ДБ «Редут» (О/С)</h2>
+            <p class="page-desc">Керівний склад департаменту та розподіл особового складу по відділах і управліннях</p>
+          </div>
+          <span class="tag-status st-agent">СТРУКТУРА ПІДРОЗДІЛУ</span>
+        </div>
+
+        <div class="card-tactical" style="margin-bottom: 18px; border-color: var(--border-strong);">
+          <h3 style="font-size: 1rem; color: var(--gold); margin-bottom: 12px;">Керівний склад (КМД)</h3>
+          <div class="grid-2" id="personnel-command-list"></div>
+        </div>
+
+        <div class="grid-2" id="personnel-departments-grid"></div>
+      </section>
 
     <div class="main-container">
       <!-- 1. ЗВЕДЕННЯ, НОВИНИ ТА АУДИТ -->
@@ -1846,6 +1865,7 @@
       <button class="mob-nav-btn" data-tab="targets" onclick="switchTab('targets')"><span>Картотека</span></button>
       <button class="mob-nav-btn" data-tab="reports" onclick="switchTab('reports')"><span>Рапорти</span></button>
       <button class="mob-nav-btn" data-tab="guide" onclick="switchTab('guide')"><span>Довідник</span></button>
+      <button class="mob-nav-btn" data-tab="personnel" onclick="switchTab('personnel')"><span>О/С</span></button>
       <button class="mob-nav-btn" data-tab="blacklist" onclick="switchTab('blacklist')"><span>ЧС</span></button>
       <button class="mob-nav-btn" data-tab="dossier" onclick="switchTab('dossier')"><span>Досьє</span></button>
       <button class="mob-nav-btn" data-tab="recruitment" id="nav-recruitment-mobile" onclick="switchTab('recruitment')"><span>Рекрут</span></button>
@@ -2487,6 +2507,7 @@
       if (hasFullAdminRights(currentUser)) {
         renderRecruitment();
         renderAdmin();
+        renderPersonnel();
       }
     }
 
@@ -3443,6 +3464,151 @@
     });
 
     // ================= АДМІН-ПАНЕЛЬ (РІВЕНЬ 4) =================
+        function inferDepartment(user) {
+      if (user.department) return user.department;
+      const hay = `${user.id || ''} ${user.position || ''} ${user.dossier?.spec || ''}`.toUpperCase();
+      if (hay.includes('КМД') || hay.includes('ДИРЕКТОР') || hay.includes('ЗАСТУПНИК')) return 'КМД';
+      if (hay.includes('ВЕКТОР') || hay.includes('УОР')) return 'УОР «ВЕКТОР»';
+      if (hay.includes('КОНТУР') || hay.includes('УАД')) return 'УАД «КОНТУР»';
+      return 'СНК / Резерв';
+    }
+
+    function openEditUserModal(encodedId) {
+      if (!hasFullAdminRights(currentUser)) return;
+      const id = decodeURIComponent(encodedId);
+      const u = state.users.find(x => x.id === id);
+      if (!u) return;
+
+      const rankSelect = document.getElementById('eu-rank');
+      rankSelect.innerHTML = RANKS.map(r => `<option value="${r}" ${(u.rank || 'курсант') === r ? 'selected' : ''}>${r}</option>`).join('');
+
+      document.getElementById('eu-original-id').value = u.id;
+      document.getElementById('eu-id').value = u.id;
+      document.getElementById('eu-callsign').value = u.callsign || '';
+      document.getElementById('eu-pass').value = u.pass || '';
+      document.getElementById('eu-role').value = String(u.role || 1);
+      document.getElementById('eu-dept').value = inferDepartment(u);
+      document.getElementById('eu-position').value = u.position || '';
+
+      document.getElementById('edit-user-modal').classList.add('open');
+    }
+
+    function closeEditUserModal() {
+      document.getElementById('edit-user-modal').classList.remove('open');
+    }
+
+    document.getElementById('edit-user-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!hasFullAdminRights(currentUser)) return;
+
+      const originalId = document.getElementById('eu-original-id').value;
+      const u = state.users.find(x => x.id === originalId);
+      if (!u) return;
+
+      const newId = document.getElementById('eu-id').value.trim().toUpperCase();
+      const newCallsign = document.getElementById('eu-callsign').value.trim().toUpperCase();
+      const newPass = document.getElementById('eu-pass').value.trim();
+      const newRole = Number(document.getElementById('eu-role').value);
+      const newDept = document.getElementById('eu-dept').value;
+      const newRank = document.getElementById('eu-rank').value;
+      const newPos = document.getElementById('eu-position').value.trim();
+
+      if (!newId || !newCallsign || !newPass) {
+        showToast('Заповніть логін/жетон, позивний та пароль.');
+        return;
+      }
+
+      if (newId !== originalId && state.users.some(x => x.id === newId)) {
+        showToast('Такий логін або номер жетона вже використовується іншим акаунтом.');
+        return;
+      }
+
+      u.id = newId;
+      u.callsign = newCallsign;
+      u.pass = newPass;
+      u.role = newRole;
+      u.department = newDept;
+      u.rank = newRank;
+      u.position = newPos;
+
+      if (currentUser && currentUser.id === originalId) {
+        currentUser = u;
+        const roleNames = {
+          4: 'НАЧАЛЬНИК [4]',
+          3: 'КЕРІВНИЦТВО / СБУ [3]',
+          2: 'ОПЕРАТИВНИК [2]',
+          1: 'КУРСАНТ [1]'
+        };
+        document.getElementById('header-callsign').textContent = u.callsign;
+        const badge = document.getElementById('header-role-badge');
+        badge.textContent = roleNames[u.role] || `РІВЕНЬ [${u.role}]`;
+        badge.className = `role-badge role-${u.role}`;
+      }
+
+      addAudit(`${currentUser.callsign} оновив акаунт ${u.callsign} (${u.id}, відділ: ${u.department}, рівень: ${u.role}).`);
+      saveState();
+      closeEditUserModal();
+      renderAll();
+      showToast(`Акаунт ${u.callsign} оновлено без перевходу.`);
+    });
+
+    function renderPersonnel() {
+      const cmdBox = document.getElementById('personnel-command-list');
+      const deptGrid = document.getElementById('personnel-departments-grid');
+      if (!cmdBox || !deptGrid) return;
+
+      const usersWithDept = (state.users || []).map(u => ({
+        ...u,
+        _dept: inferDepartment(u)
+      }));
+
+      const commandList = usersWithDept.filter(u => u._dept === 'КМД' || u.role === 4);
+      const uniqueCommand = Array.from(new Map(commandList.map(u => [u.id, u])).values());
+
+      const renderMemberCard = (u) => `
+        <div class="guide-item">
+          <div>
+            <div style="font-weight:700; color:#fff; font-size:0.9rem;">
+              ${u.callsign}
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--gold); margin-left:6px;">${u.rank || '—'}</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">${u.position || 'Посаду не вказано'}</div>
+            <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim); margin-top:3px;">${u.id} • ${u._dept}</div>
+          </div>
+          <span class="tag-status ${u.active ? 'st-agent' : 'st-wanted'}">${u.active ? 'В СТРОЮ' : 'БЛОК'}</span>
+        </div>
+      `;
+
+      cmdBox.innerHTML = uniqueCommand.length
+        ? uniqueCommand.map(renderMemberCard).join('')
+        : '<div style="font-size:0.82rem; color:var(--text-dim);">Керівний склад не зазначено.</div>';
+
+      const deptOrder = ['УОР «ВЕКТОР»', 'УАД «КОНТУР»', 'СНК / Резерв'];
+      const extraDepts = Array.from(new Set(
+        usersWithDept
+          .map(u => u._dept)
+          .filter(d => d !== 'КМД' && !deptOrder.includes(d))
+      ));
+      const allDepts = [...deptOrder, ...extraDepts];
+
+      deptGrid.innerHTML = allDepts.map(deptName => {
+        const members = usersWithDept.filter(u => u._dept === deptName);
+        return `
+          <div class="card-tactical">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 style="font-size:0.96rem; color:var(--gold);">${deptName}</h3>
+              <span class="tag-status st-watch">О/С: ${members.length}</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${members.length
+                ? members.map(renderMemberCard).join('')
+                : '<div style="font-size:0.82rem; color:var(--text-dim);">У цьому відділі наразі немає закріплених бійців.</div>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderAdmin() {
       const tbody = document.getElementById('admin-users-tbody');
       tbody.innerHTML = state.users.map(u => {
@@ -3480,11 +3646,14 @@
             </td>
             <td><span class="tag-status ${u.active ? 'st-agent' : 'st-wanted'}">${u.active ? 'Активний' : 'Заблокований'}</span></td>
             <td>
-              ${u.id !== currentUser.id ? `
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button class="btn-tactical btn-outline btn-sm" onclick="toggleUserActive('${encodeURIComponent(u.id)}')">${u.active ? 'Забрати доступ' : 'Відновити'}</button>
-                  <button class="btn-tactical btn-danger btn-sm" onclick="deleteUser('${encodeURIComponent(u.id)}')">Видалити</button>
-                </div>
+                       ${u.id !== currentUser.id ? `
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-tactical btn-outline btn-sm" onclick="openEditUserModal('${encodeURIComponent(u.id)}')">Ред.</button>
+              <button class="btn-tactical btn-outline btn-sm" onclick="toggleUserActive('${encodeURIComponent(u.id)}')">${u.active ? 'Забрати доступ' : 'Відновити'}</button>
+              <button class="btn-tactical btn-danger btn-sm" onclick="deleteUser('${encodeURIComponent(u.id)}')">Видалити</button>
+            </div>
+          ` : '<span style="font-size:0.75rem; color:var(--text-dim);">Поточний</span>'}
+
               ` : '<span style="font-size:0.75rem; color:var(--text-dim);">Поточний</span>'}
             </td>
           </tr>
@@ -3741,5 +3910,67 @@
       loadTrack(0, false);
     }
   </script>
+    <!-- Модальне вікно редагування акаунта (Рівень 4) -->
+  <div id="edit-user-modal" class="modal-backdrop" onclick="if(event.target === this) closeEditUserModal()">
+    <div class="modal-card" style="max-width:560px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px; margin-bottom:14px;">
+        <div>
+          <h3 style="font-size:1.05rem; color:var(--gold);">Редагування акаунта</h3>
+          <p style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">Зміни застосовуються одразу без перевходу в систему</p>
+        </div>
+        <button type="button" class="btn-tactical btn-outline btn-sm" onclick="closeEditUserModal()">✕</button>
+      </div>
+
+      <form id="edit-user-form">
+        <input type="hidden" id="eu-original-id" />
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="eu-id">Логін / Номер жетона</label>
+            <input class="input-tactical" id="eu-id" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="eu-callsign">Позивний</label>
+            <input class="input-tactical" id="eu-callsign" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="eu-pass">Пароль / Код доступу</label>
+            <input class="input-tactical" id="eu-pass" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="eu-role">Рівень доступу</label>
+            <select class="select-tactical" id="eu-role">
+              <option value="1">Рівень 1</option>
+              <option value="2">Рівень 2</option>
+              <option value="3">Рівень 3</option>
+              <option value="4">Рівень 4</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="eu-dept">Відділ / Управління</label>
+            <select class="select-tactical" id="eu-dept">
+              <option value="КМД">КМД — Командування Департаменту</option>
+              <option value="УОР «ВЕКТОР»">УОР «ВЕКТОР»</option>
+              <option value="УАД «КОНТУР»">УАД «КОНТУР»</option>
+              <option value="СНК / Резерв">СНК / Резерв</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="eu-rank">Звання</label>
+            <select class="select-tactical" id="eu-rank"></select>
+          </div>
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label class="field-label" for="eu-position">Посада</label>
+            <input class="input-tactical" id="eu-position" />
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+          <button type="button" class="btn-tactical btn-outline btn-sm" onclick="closeEditUserModal()">Скасувати</button>
+          <button type="submit" class="btn-tactical btn-gold btn-sm">Зберегти зміни</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
 </body>
 </html>
